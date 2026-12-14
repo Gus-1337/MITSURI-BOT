@@ -6,6 +6,7 @@
  * ╚═══════════════════════════════════════════════════════════╝
  */
 import 'dotenv/config';
+import './lib/quiet.js';
 import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
@@ -22,7 +23,7 @@ import makeWASocket, {
   Browsers,
 } from '@whiskeysockets/baileys';
 
-import { config, bot, apis } from './config.js';
+import { config, bot } from './config.js';
 import { handleMessage, handleGroupParticipants, invalidateGroupCache } from './handler.js';
 import { adquirirLock, liberarLock } from './lib/instance.js';
 import { loadCommands, commandCount } from './lib/loader.js';
@@ -84,19 +85,13 @@ function limpiarSesion(): void {
 }
 
 function banner(): void {
-  const line = '─'.repeat(52);
-  console.log(`\n╭${line}╮`);
-  console.log(`│  🌸  ${bot.name} v${bot.version}  ·  WhatsApp Multi-Device  ${' '.repeat(8)}│`);
-  console.log(`│  ${'Dulce por fuera, fuerte por dentro.'.padEnd(50)}│`);
-  console.log(`╰${line}╯`);
-  console.log(`   👑 Dueño      : ${bot.owner.name}${bot.owner.number ? ` (+${bot.owner.number})` : ' (sin configurar)'}`);
-  console.log(`   🔣 Prefijos   : ${bot.prefixes.join(' ')}`);
+  console.log(`\n  🌸  ${bot.name} v${bot.version}`);
+  console.log(`  ${'─'.repeat(40)}`);
+  console.log(`   👑 Dueño      : ${bot.owner.name}${bot.owner.number ? ` (+${bot.owner.number})` : ''}`);
+  console.log(`   🔣 Prefijo    : ${bot.prefixes.join(' ')}`);
   console.log(`   🧩 Comandos   : ${commandCount()}`);
-  console.log(`   🔌 APIs       : ${Object.values(apis).filter(a => a.enabled).map(a => a.label).join(' · ')}`);
-  console.log(`   🔐 Sesión     : ${sessionDir}`);
-  console.log(`   📲 Vinculación: ${bot.auth === 'code' ? `Código de 8 dígitos (+${numeroVinculacion || bot.owner.number}) · vence en ${TTL_TEXTO}` : 'QR en terminal'}`);
-  if (waVersion) console.log(`   🆕 WA Web     : ${waVersion.join('.')} (versión actual)`);
-  console.log('');
+  console.log(`   📲 Vinculación: ${bot.auth === 'code' ? `código de 8 dígitos (+${numeroVinculacion || bot.owner.number})` : 'QR en terminal'}`);
+  console.log(`  ${'─'.repeat(40)}\n`);
 }
 
 let consola: readline.Interface | null = null;

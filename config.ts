@@ -88,7 +88,7 @@ export const config = {
   mode: (process.env.BOT_MODE || 'public') as 'public' | 'private' | 'groups',
   auth: (process.env.AUTH_METHOD || 'qr') as 'qr' | 'code',
   pairingCode: process.env.PAIRING_CODE || '',
-  menuStyle: (process.env.MENU_STYLE || 'list') as 'list' | 'buttons' | 'text',
+  menuStyle: (process.env.MENU_STYLE || 'text') as 'list' | 'buttons' | 'text',
   cooldown: 3,
   autoReact: '🌸',
   timezone: 'America/Lima',

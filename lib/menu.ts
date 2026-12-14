@@ -1,3 +1,13 @@
+/**
+ * Menú de MITSURI-MD · texto limpio, sin botones.
+ *
+ * Reglas del diseño:
+ *  · Una sola línea divisoria (╌) separa bloques: no hay cajas de bordes
+ *    que se desalinean cuando la línea es larga.
+ *  · Las categorías van con su emoji, su nombre y su cantidad de comandos.
+ *  · Los comandos van numerados: `01  *.play* `canción`` y debajo la
+ *    descripción, así siempre se lee de arriba a abajo y en orden.
+ */
 import { bot, categories, menu, theme } from '../config.js';
 import { sendButtons, sendList } from './buttons.js';
 import { commandCount, getCommandsByCategory, allCommands } from './loader.js';
@@ -8,21 +18,14 @@ import type { CategoryConfig } from './config-types.js';
 
 export interface MenuOptions { quoted?: Message | boolean; page?: number }
 
-const ANCHO = 24;
-const LINEA = '─'.repeat(ANCHO);
-
-/** Caja pareja: abre, contenido y cierra con el mismo ancho. */
-export function caja(titulo: string, lineas: string[], pie?: string): string {
-  const cuerpo = lineas
-    .filter((l) => l !== null && l !== undefined && l !== '')
-    .map((l) => (l.startsWith('│') ? l : `│ ${l}`));
-  const salida = [`╭${LINEA}╮`, `│ ${titulo}`, ...cuerpo, `╰${LINEA}╯`];
-  if (pie) salida.push('', `_${pie}_`);
-  return salida.join('\n');
-}
+/** Línea divisoria única de todo el menú. */
+export const SEP = '╌'.repeat(18);
+export const PER_PAGE = 10;
 
 const ordenados = (cmds: Command[]): Command[] =>
   [...cmds].sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+const num = (n: number): string => String(n).padStart(2, '0');
 
 /** Categorías activas, ordenadas por `order`. */
 export function enabledCategories(): CategoryConfig[] {
@@ -50,38 +53,54 @@ export function resolveCategory(input: string): string | null {
   )?.id ?? null;
 }
 
-/** Encabezado del menú: datos del bot, sin relleno. */
+/** Encabezado: nombre, frase y los tres datos que importan. */
 export function header(): string {
   const prefijos = getPrefixes();
-  return caja(`${theme.menuTitle}`, [
-    theme.menuSubtitle,
-    '',
-    `👑 Dueño: *${bot.owner.name}*${bot.owner.number ? ` (+${bot.owner.number})` : ''}`,
-    `🔣 Prefijos: ${prefijos.length ? prefijos.join(' ') : '—'}`,
-    `📜 Comandos: ${commandCount()}`,
-  ]);
+  return [
+    theme.menuTitle,
+    `_${theme.menuSubtitle}_`,
+    SEP,
+    `👑 Dueño · *${bot.owner.name}*${bot.owner.number ? ` (+${bot.owner.number})` : ''}`,
+    `🔣 Prefijo · *${prefijos.join(' ') || '—'}*`,
+    `📜 Comandos · *${commandCount()}*`,
+    SEP,
+  ].join('\n');
 }
 
-/** Menú completo en texto, para cuando no hay botones. */
-export function mainMenuText(page = 1, perPage = 8): string {
+/** Una categoría en el menú principal. */
+function filaCategoria(cat: CategoryConfig): string {
+  return `${cat.emoji} *${cat.name}* · ${categoryCommands(cat).length}`;
+}
+
+/** Un comando dentro de su categoría: número, uso y descripción. */
+function filaComando(n: number, cmd: Command): string {
+  const uso = `${bot.prefix}${cmd.name}${cmd.usage ? ` ${cmd.usage}` : ''}`;
+  return [`${num(n)}  \`${uso}\``, `      ↳ ${cmd.description}`].join('\n');
+}
+
+/** Menú principal en texto. */
+export function mainMenuText(page = 1, perPage = PER_PAGE): string {
   const cats = categoriasConComandos();
   const pages = Math.max(1, Math.ceil(cats.length / perPage));
   const p = Math.min(Math.max(1, page), pages);
   const slice = cats.slice((p - 1) * perPage, p * perPage);
-  const lista = slice.map((c) => {
-    const n = categoryCommands(c).length;
-    return `│ ${c.emoji} *${c.name}* · ${n} · \`${bot.prefix}menu ${c.id}\``;
-  });
+
+  const cuerpo = slice.map(filaCategoria).join('\n');
+  const pie = [`_${cats.length} categorías · página ${p}/${pages}_`];
+  if (pages > 1) pie.push(`_Ver más:_ \`${bot.prefix}menu ${p < pages ? p + 1 : 1}\``);
+  pie.push(`_Entrá con_ \`${bot.prefix}menu <categoría>\``);
+
   return [
     header(),
+    '📂 *MENÚ*',
     '',
-    caja(`📂 CATEGORÍAS · ${p}/${pages}`, lista),
+    cuerpo,
     '',
-    `_Ejemplo: \`${bot.prefix}menu anime\`_`,
+    ...pie,
   ].join('\n');
 }
 
-/** Menú principal: lista desplegable, botones paginados o texto. */
+/** Menú principal: texto (por defecto), lista desplegable o botones. */
 export async function sendMainMenu(sock: Socket, jid: string, opts: MenuOptions = {}): Promise<any> {
   const cats = categoriasConComandos();
   const main = categories.main;
@@ -91,7 +110,7 @@ export async function sendMainMenu(sock: Socket, jid: string, opts: MenuOptions 
     return sock.sendMessage(jid, { text: truncate(mainMenuText(page), 4000) }, { quoted: opts.quoted });
   }
 
-  const text = header();
+  const text = mainMenuText(page);
 
   if (menu.style === 'buttons') {
     const perPage = menu.buttonsPerPage;
@@ -112,34 +131,33 @@ export async function sendMainMenu(sock: Socket, jid: string, opts: MenuOptions 
     });
   }
 
-  const secciones = [
-    {
-      title: '📂 Categorías',
-      rows: cats.map((c) => ({
-        title: `${c.emoji} ${c.name}`,
-        description: `${categoryCommands(c).length} comandos · ${c.description}`,
-        id: `${bot.prefix}menu ${c.id}`,
-      })),
-    },
-    {
-      title: 'ℹ️ Accesos rápidos',
-      rows: [
-        { title: '📜 Comandos', description: 'Lista completa por categoría', id: `${bot.prefix}comandos` },
-        { title: '🏓 Ping', description: 'Velocidad del bot', id: `${bot.prefix}ping` },
-        { title: '📊 Info', description: 'Estado del bot', id: `${bot.prefix}infobot` },
-      ],
-    },
-  ];
-
   return sendList(sock, jid, {
     text, title: `${bot.name} · Menú`, buttonLabel: menu.listButtonLabel,
-    sections: secciones, image: menu.showBanner ? main.banner : undefined,
+    sections: [
+      {
+        title: '📂 Categorías',
+        rows: cats.map((c) => ({
+          title: `${c.emoji} ${c.name}`,
+          description: `${categoryCommands(c).length} comandos · ${c.description}`,
+          id: `${bot.prefix}menu ${c.id}`,
+        })),
+      },
+      {
+        title: 'ℹ️ Accesos rápidos',
+        rows: [
+          { title: '📜 Comandos', description: 'Lista completa por categoría', id: `${bot.prefix}comandos` },
+          { title: '🏓 Ping', description: 'Velocidad del bot', id: `${bot.prefix}ping` },
+          { title: '📊 Info', description: 'Estado del bot', id: `${bot.prefix}infobot` },
+        ],
+      },
+    ],
+    image: menu.showBanner ? main.banner : undefined,
     footer: theme.footer, link: { label: main.linkLabel, url: main.link },
     quoted: opts.quoted,
   });
 }
 
-/** Menú de una categoría: comandos en orden alfabético, paginados. */
+/** Menú de una categoría: sólo los comandos, numerados y en orden. */
 export async function sendCategoryMenu(sock: Socket, jid: string, categoryId: string, opts: MenuOptions = {}): Promise<any> {
   const cat = categories[categoryId];
   if (!cat) {
@@ -147,40 +165,35 @@ export async function sendCategoryMenu(sock: Socket, jid: string, categoryId: st
   }
 
   const cmds = categoryCommands(cat);
-  const perPage = 10;
-  const pages = Math.max(1, Math.ceil(cmds.length / perPage));
+  const pages = Math.max(1, Math.ceil(cmds.length / PER_PAGE));
   const page = Math.min(Math.max(1, opts.page ?? 1), pages);
-  const slice = cmds.slice((page - 1) * perPage, page * perPage);
+  const desde = (page - 1) * PER_PAGE;
+  const slice = cmds.slice(desde, desde + PER_PAGE);
 
-  const lineas = slice.length
-    ? slice.map((c) => `│ ✧ \`${bot.prefix}${c.name}${c.usage ? ` ${c.usage}` : ''}\` — ${c.description}`)
-    : ['│ _(esta categoría no tiene comandos ahora)_'];
+  const bloques = slice.length
+    ? slice.map((c, i) => filaComando(desde + i + 1, c)).join('\n\n')
+    : '_Esta categoría no tiene comandos ahora._';
 
-  const text = caja(
-    `${cat.emoji} *${cat.name.toUpperCase()}* · ${page}/${pages}`,
-    [cat.description, '', ...lineas],
-    `Para el detalle: ${bot.prefix}help <comando>`,
-  );
+  const pie = [`_${cmds.length} comandos · página ${page}/${pages}_`];
+  if (page < pages) pie.push(`_Siguiente:_ \`${bot.prefix}menu ${cat.id} ${page + 1}\``);
+  if (page > 1) pie.push(`_Anterior:_ \`${bot.prefix}menu ${cat.id} ${page - 1}\``);
+  pie.push(`_Detalle:_ \`${bot.prefix}help <comando>\``);
 
-  const buttons: { label: string; id: string }[] = slice.slice(0, 2).map((c) => ({
-    label: `ℹ️ ${c.name}`,
-    id: `${bot.prefix}help ${c.name}`,
-  }));
-  if (page > 1) buttons.push({ label: menu.prevLabel, id: `${bot.prefix}menu ${cat.id} ${page - 1}` });
-  if (page < pages) buttons.push({ label: menu.nextLabel, id: `${bot.prefix}menu ${cat.id} ${page + 1}` });
-  buttons.push({ label: menu.backLabel, id: `${bot.prefix}menu` });
+  const text = [
+    `${cat.emoji} *${cat.name.toUpperCase()}*`,
+    `_${cat.description}_`,
+    SEP,
+    '',
+    bloques,
+    '',
+    SEP,
+    ...pie,
+  ].join('\n');
 
-  return sendButtons(sock, jid, {
-    text, buttons,
-    title: `${cat.emoji} ${cat.name}`,
-    image: menu.showBanner ? cat.banner : undefined,
-    footer: `${theme.footer} · ${cmds.length} comandos`,
-    link: { label: cat.linkLabel, url: cat.link },
-    quoted: opts.quoted,
-  });
+  return sock.sendMessage(jid, { text: truncate(text, 4000) }, { quoted: opts.quoted });
 }
 
-/** Lista completa de comandos (`.comandos`): sin repetidos y con totales. */
+/** Lista completa (`.comandos`): categoría por categoría, sin repetidos. */
 export function allCommandsText(): string {
   const vistos = new Set<string>();
   const bloques = categoriasConComandos().map((cat) => {
@@ -190,14 +203,20 @@ export function allCommandsText(): string {
       return true;
     });
     if (!cmds.length) return '';
-    return [
-      `${cat.emoji} *${cat.name.toUpperCase()}* _(${cmds.length})_`,
-      ...cmds.map((c) => `│ ${bot.prefix}${c.name}${c.usage ? ` ${c.usage}` : ''}`),
-    ].join('\n');
+    const lista = cmds.map((c) => `\`${bot.prefix}${c.name}\``).join(' · ');
+    return `${cat.emoji} *${cat.name.toUpperCase()}* · ${cmds.length}\n${lista}`;
   }).filter(Boolean);
 
   const total = allCommands().filter((c) => !c.hidden).length;
-  return `${header()}\n\n${bloques.join('\n\n')}\n\n_Total: ${total} comandos_`;
+  return [
+    theme.menuTitle,
+    ...bloques,
+    SEP,
+    `_Total: ${total} comandos_`,
+  ].join('\n\n');
 }
 
-export default { sendMainMenu, sendCategoryMenu, mainMenuText, allCommandsText, resolveCategory, enabledCategories, categoriasConComandos, categoryCommands, caja, header };
+export default {
+  sendMainMenu, sendCategoryMenu, mainMenuText, allCommandsText,
+  resolveCategory, enabledCategories, categoriasConComandos, categoryCommands, header, SEP,
+};

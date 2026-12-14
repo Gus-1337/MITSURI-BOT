@@ -3,7 +3,7 @@ import type { Command } from '../../lib/types.js';
 
 const command: Command = {
   name: 'menu', aliases: ['menú', 'inicio', 'start', 'ayudamenu'], category: 'main',
-  description: 'Menú principal por categorías con botones', usage: '[categoría|página] [página]',
+  description: 'Menú por categorías, con los comandos en orden', usage: '[categoría|página] [página]',
   example: '.menu anime', cooldown: 0, // navegar entre botones no debe tener espera
   async execute(ctx) {
     const [first, second] = ctx.args;

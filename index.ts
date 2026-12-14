@@ -38,8 +38,6 @@ if (!fs.existsSync(cli) || !fs.existsSync(entry)) {
   process.exit(1);
 }
 
-console.log('🌸 MITSURI-MD · arrancando con tsx (entrada compatible con el panel)');
-
 let apagando = false;
 
 const child = spawn(process.execPath, [cli, 'bot.ts'], {

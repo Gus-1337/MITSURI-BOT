@@ -45,7 +45,7 @@ function register(cmd: Command, fallbackCategory: string): void {
   for (const name of [normalized.name, ...(normalized.aliases ?? []).map(a => a.toLowerCase().trim())]) {
     if (!name) continue;
     if (registry.has(name) && registry.get(name) !== normalized) {
-      console.warn(`[LOADER] Comando duplicado "${name}" en ${category}, se conserva el primero.`);
+      if (process.env.DEBUG === '1') console.warn(`[LOADER] Comando duplicado "${name}" en ${category}, se conserva el primero.`);
       continue;
     }
     registry.set(name, normalized);
@@ -75,7 +75,10 @@ export async function loadCommands(): Promise<number> {
         if (found) list.push(found);
       }
       for (const cmd of list) {
-        if (!isCommand(cmd)) { console.warn(`[LOADER] ${relative} no exporta un comando válido.`); continue; }
+        if (!isCommand(cmd)) {
+          if (process.env.DEBUG === '1') console.warn(`[LOADER] ${relative} no exporta un comando válido.`);
+          continue;
+        }
         register(cmd, folder);
         loaded++;
       }
