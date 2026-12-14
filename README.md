@@ -6,7 +6,6 @@
 
 <a href="#-arrancar"><img src="https://img.shields.io/badge/Node-20%2B-34d399?style=for-the-badge&labelColor=0d0d10" alt="Node 20+"></a>
 <a href="#-menú"><img src="https://img.shields.io/badge/menú-texto%20limpio-f472b6?style=for-the-badge&labelColor=0d0d10" alt="Menú"></a>
-<a href="#-panel-hidencloud--pterodactyl"><img src="https://img.shields.io/badge/panel-HidenCloud-a78bfa?style=for-the-badge&labelColor=0d0d10" alt="Panel"></a>
 <a href="#-licencia"><img src="https://img.shields.io/badge/licencia-MIT-fbbf24?style=for-the-badge&labelColor=0d0d10" alt="MIT"></a>
 
 </div>
@@ -61,19 +60,6 @@ PAIRING_CODE=24682468                                    # código fijo tuyo
 
 `formato:` cajas parejas con separadores, nada de marcos que se desalinean en el celular.
 
-## 🖥️ Panel HidenCloud / Pterodactyl
-
-Si ves `ERR_MODULE_NOT_FOUND: Cannot find module '/home/container/config.js'` **no falta ningún archivo**: el egg usa `ts-node --esm` con Node 23 y no traduce los imports `.js` → `.ts`. Ya está resuelto: `index.ts` es una entrada mínima (sólo `node:`) que lanza `bot.ts` con `tsx`.
-
-| `MAIN_FILE` | Qué corre el egg | |
-|---|---|---|
-| `index.ts` | `ts-node --esm index.ts` | ✅ |
-| `main.js` | `node main.js` | ✅ |
-| `main.cjs` | `ts-node --esm main.cjs` | ✅ |
-| — (Startup = `npm start`) | `tsx bot.ts` | ✅ |
-
-Sólo poné **`AUTO_UPDATE=1`** y dale **Restart**. `NODE_PACKAGES` y `NODE_ARGS` vacíos. En Node 20 usá `MAIN_FILE=main.js`.
-
 ## 🩹 Problemas frecuentes
 
 | Síntoma | Arreglo |
@@ -91,6 +77,21 @@ bash update.sh      # git pull + npm install + sesión limpia + arrancar
 ```
 
 Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **sin reiniciar**, respalda tus commits locales, recarga los 85 comandos en caliente y sólo pide reinicio si se tocó el motor (`lib/`, `bot.ts`, `handler.ts`).
+
+## ✏️ Editar el bot
+
+Todo lo que se toca a diario está en **`config.ts`** y se aplica **al guardar**, sin reiniciar:
+
+| Querés cambiar | Dónde |
+|---|---|
+| Nombre, dueño, prefijo, moneda | `config.ts` → `config` |
+| Categorías del menú (nombre, emoji, orden) | `config.ts` → `CATEGORIAS` |
+| APIs y endpoints | `config.ts` → `global.APIs` / `endpoints` |
+| Banners y enlaces de cada categoría | `config.ts` → `banners` / `links` |
+| Un comando | su archivo en `commands/<categoría>/` |
+| Prefijo, banner o nombre desde WhatsApp | `.setprefix`, `.setbanner`, `.setbotname` |
+
+Comandos nuevos: creás el archivo en la carpeta que corresponde y listo, el loader lo encuentra solo (`.reload` si el bot está corriendo).
 
 ## 📁 Estructura
 
@@ -112,8 +113,8 @@ MITSURI-BOT/
 ├── config.ts     dueño, prefijo, banners, APIs, categorías
 ├── bot.ts        socket, vinculación, lock de instancia
 ├── handler.ts    mensajes, permisos, cooldown, grupos
-├── index.ts      entrada mínima para el panel
-├── main.js/.cjs  entradas alternativas (PM2 / egg)
+├── index.ts      arranque alternativo (sólo node:)
+├── main.js/.cjs  arranque alternativo en JavaScript
 └── install-termux.sh · update.sh
 ```
 
