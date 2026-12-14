@@ -97,7 +97,7 @@ export function mountConfig(state: ConfigState) {
     const m = c.menu || {};
     const t = buildTheme();
     return {
-      style: c.menuStyle ?? (process.env.MENU_STYLE || 'text'),
+      style: c.menuStyle ?? (process.env.MENU_STYLE || 'list'),
       perPage: Number(m.porPagina) > 0 ? Number(m.porPagina) : 10,
       showBanner: m.mostrarBanner !== false,
       buttonsPerPage: 3,
@@ -139,10 +139,17 @@ export function mountConfig(state: ConfigState) {
       botonLista: 'Ver categorías', enlace: 'Más info', opciones: 'Opciones',
       categoria: 'Categoría', uso: 'Uso', ejemplo: 'Ejemplo', alias: 'Alias',
       acceso: 'Acceso', espera: 'Espera', total: 'Total',
+      creador: 'Creador', actividad: 'Actividad',
       ...(t.labels || {}),
     };
     return {
       footer: t.footer || `${c.botName} · Multi-Device 💖`,
+      saludo: t.saludo || 'Hola',
+      bienvenida: t.bienvenida || 'Qué bueno tenerte por aquí.',
+      infoTitulo: t.infoTitulo || 'BOT INFO',
+      explorar: t.explorar || 'EXPLORA EL MENÚ',
+      explorarTexto: t.explorarTexto || 'Elegí una categoría y te muestro todo lo que sé hacer.',
+      divisor: t.divisor || '✧ ─── ❀ ─── ✧',
       menuTitle: `🌸 *${c.botName}*`,
       menuSubtitle: t.frase || 'Dulce por fuera, fuerte por dentro.',
       emojis,

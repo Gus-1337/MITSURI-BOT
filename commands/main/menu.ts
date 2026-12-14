@@ -7,8 +7,8 @@ const command: Command = {
   example: '.menu anime', cooldown: 0, // navegar entre botones no debe tener espera
   async execute(ctx) {
     const [first, second] = ctx.args;
-    if (!first) return sendMainMenu(ctx.sock, ctx.jid, { quoted: ctx.msg });
-    if (/^\d+$/.test(first)) return sendMainMenu(ctx.sock, ctx.jid, { page: Number(first), quoted: ctx.msg });
+    if (!first) return sendMainMenu(ctx.sock, ctx.jid, { quoted: ctx.msg, name: ctx.pushName });
+    if (/^\d+$/.test(first)) return sendMainMenu(ctx.sock, ctx.jid, { page: Number(first), quoted: ctx.msg, name: ctx.pushName });
     const cat = resolveCategory(first);
     if (!cat) {
       const list = categoriasConComandos().map(c => `${c.emoji} ${c.id}`).join(' · ');

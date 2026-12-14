@@ -8,55 +8,58 @@
   <rect width="760" height="470" rx="16" fill="#0b141a"/>
   <rect x="1" y="1" width="758" height="468" rx="15" fill="none" stroke="#27272a"/>
 
-  <text x="28" y="38" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13" letter-spacing="3" fill="#6b7280">MENÚ PRINCIPAL</text>
+  <text x="28" y="38" font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="13" letter-spacing="3" fill="#6b7280">EL MENÚ</text>
 
   <g>
     <rect x="24" y="54" width="330" height="392" rx="12" fill="url(#globo)" stroke="#2a3942"/>
     <g font-family="Menlo,Consolas,'Courier New',monospace" font-size="13" fill="#e5e7eb">
-      <text x="44" y="86" font-weight="700" fill="#f9a8d4">MITSURI-MD</text>
-      <text x="44" y="106" fill="#9ca3af" font-style="italic">Dulce por fuera, fuerte por dentro.</text>
-      <text x="44" y="126" fill="#4b5563">──────────────────────</text>
-      <text x="44" y="146" fill="#d1d5db">Dueño · GUS</text>
-      <text x="44" y="164" fill="#d1d5db">Prefijo · .</text>
-      <text x="44" y="182" fill="#d1d5db">Comandos · 65</text>
-      <text x="44" y="202" fill="#4b5563">──────────────────────</text>
-      <text x="44" y="224" font-weight="700" fill="#f9a8d4">MENÚ</text>
-      <text x="44" y="252" fill="#e5e7eb">Principal · 5</text>
-      <text x="44" y="272" fill="#e5e7eb">Información · 4</text>
-      <text x="44" y="292" fill="#e5e7eb">Descargas · 10</text>
-      <text x="44" y="312" fill="#e5e7eb">Perfil · 4</text>
-      <text x="44" y="332" fill="#e5e7eb">Inteligencia · 4</text>
-      <text x="44" y="352" fill="#e5e7eb">Anime · 5</text>
-      <text x="44" y="372" fill="#e5e7eb">Stickers · 4</text>
-      <text x="44" y="400" fill="#9ca3af" font-style="italic">19 categorías · página 1/2</text>
-      <text x="44" y="420" fill="#9ca3af" font-style="italic">Entrá con .menu &lt;categoría&gt;</text>
+      <text x="44" y="84">Hola,</text>
+      <text x="92" y="84" font-weight="700">Gus</text>
+      <text x="44" y="104" fill="#9ca3af" font-style="italic">Qué bueno tenerte por aquí.</text>
+      <text x="110" y="132" font-weight="700" fill="#f9a8d4">BOT INFO</text>
+      <text x="44" y="160" fill="#d1d5db">Creador ·</text>
+      <text x="130" y="160" font-weight="700">GUS</text>
+      <text x="44" y="180" fill="#d1d5db">Prefijo ·</text>
+      <text x="122" y="180" font-weight="700">[ . ]</text>
+      <text x="44" y="200" fill="#d1d5db">Actividad ·</text>
+      <text x="138" y="200" font-weight="700">3h 57m</text>
+      <text x="44" y="220" fill="#d1d5db">Comandos ·</text>
+      <text x="130" y="220" font-weight="700">65</text>
+      <text x="120" y="250" fill="#6ee7b7">✧ ─── ❀ ─── ✧</text>
+      <text x="44" y="280" font-weight="700" fill="#f9a8d4">EXPLORA EL MENÚ</text>
+      <text x="44" y="302" fill="#9ca3af" font-style="italic">Elegí una categoría y te</text>
+      <text x="44" y="320" fill="#9ca3af" font-style="italic">muestro todo lo que sé hacer.</text>
+      <text x="44" y="360" fill="#4b5563">──────────────────────</text>
+      <text x="44" y="386" fill="#9ca3af">MITSURI-MD · .menu</text>
+      <rect x="44" y="404" width="180" height="28" rx="14" fill="#0f766e"/>
+      <text x="134" y="423" text-anchor="middle" font-size="12" fill="#f0fdfa">categorías</text>
     </g>
   </g>
 
   <g>
     <rect x="372" y="54" width="364" height="392" rx="12" fill="url(#globo)" stroke="#2a3942"/>
     <g font-family="Menlo,Consolas,'Courier New',monospace" font-size="13" fill="#e5e7eb">
-      <text x="392" y="86" font-weight="700" fill="#f9a8d4">DESCARGAS</text>
-      <text x="392" y="106" fill="#9ca3af" font-style="italic">YouTube, TikTok, IG, Spotify…</text>
+      <text x="392" y="84" font-weight="700" fill="#f9a8d4">DESCARGAS</text>
+      <text x="392" y="104" fill="#9ca3af" font-style="italic">YouTube, TikTok, IG, Spotify…</text>
       <text x="392" y="126" fill="#4b5563">──────────────────────</text>
       <text x="392" y="154" fill="#6ee7b7">01</text>
-      <text x="424" y="154" fill="#e5e7eb">.facebook &lt;url&gt;</text>
+      <text x="424" y="154">.facebook &lt;url&gt;</text>
       <text x="424" y="172" fill="#9ca3af">↳ Descargar video / Reel</text>
       <text x="392" y="200" fill="#6ee7b7">02</text>
-      <text x="424" y="200" fill="#e5e7eb">.gitclone &lt;url&gt;</text>
-      <text x="424" y="218" fill="#9ca3af">↳ Repositorio de GitHub en ZIP</text>
+      <text x="424" y="200">.instagram &lt;url&gt;</text>
+      <text x="424" y="218" fill="#9ca3af">↳ Publicación / Reel</text>
       <text x="392" y="246" fill="#6ee7b7">03</text>
-      <text x="424" y="246" fill="#e5e7eb">.instagram &lt;url&gt;</text>
-      <text x="424" y="264" fill="#9ca3af">↳ Publicación / Reel de Instagram</text>
+      <text x="424" y="246">.play &lt;canción&gt;</text>
+      <text x="424" y="264" fill="#9ca3af">↳ Audio de YouTube</text>
       <text x="392" y="292" fill="#6ee7b7">04</text>
-      <text x="424" y="292" fill="#e5e7eb">.play &lt;canción&gt;</text>
-      <text x="424" y="310" fill="#9ca3af">↳ Audio de YouTube</text>
+      <text x="424" y="292">.spotify &lt;url&gt;</text>
+      <text x="424" y="310" fill="#9ca3af">↳ Canción de Spotify</text>
       <text x="392" y="338" fill="#6ee7b7">05</text>
-      <text x="424" y="338" fill="#e5e7eb">.tiktok &lt;url&gt;</text>
+      <text x="424" y="338">.tiktok &lt;url&gt;</text>
       <text x="424" y="356" fill="#9ca3af">↳ Video sin marca de agua</text>
       <text x="392" y="384" fill="#4b5563">──────────────────────</text>
-      <text x="392" y="406" fill="#9ca3af" font-style="italic">14 comandos · página 1/2</text>
-      <text x="392" y="424" fill="#9ca3af" font-style="italic">Siguiente: .menu download 2</text>
+      <text x="392" y="406" fill="#9ca3af" font-style="italic">9 comandos · página 1/1</text>
+      <text x="392" y="424" fill="#9ca3af" font-style="italic">Detalle: .help &lt;comando&gt;</text>
     </g>
   </g>
 </svg>

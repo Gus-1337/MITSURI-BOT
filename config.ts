@@ -92,6 +92,15 @@ export const config = {
   theme: {
     frase: 'Dulce por fuera, fuerte por dentro.',
     footer: '',                       // vacío = "<nombre> · Multi-Device"
+
+    // Menú principal
+    saludo: 'Hola',                       // "Hola, Gus 🌸"
+    bienvenida: 'Qué bueno tenerte por aquí.',
+    infoTitulo: 'BOT INFO',
+    explorar: 'EXPLORA EL MENÚ',
+    explorarTexto: 'Elegí una categoría y te muestro todo lo que sé hacer.',
+    divisor: '✧ ─── ❀ ─── ✧',
+
     emojis: {
       dueno: '👑', prefijo: '🔣', comandos: '📜', menu: '📂',
       ok: '✅', error: '❌', espera: '⏳', comando: '✨', url: '🌐',
@@ -99,8 +108,9 @@ export const config = {
     labels: {
       menu: 'MENÚ', ayuda: 'AYUDA', dueno: 'Dueño', prefijo: 'Prefijo', comandos: 'Comandos',
       categorias: 'categorías', entrar: 'Entrá con', verMas: 'Ver más', detalle: 'Detalle',
+      creador: 'Creador', actividad: 'Actividad',
       siguiente: 'Siguiente', anterior: 'Anterior', volver: 'Menú principal',
-      botonLista: 'Ver categorías', enlace: 'Más info', opciones: 'Opciones', total: 'Total',
+      botonLista: 'categorías', enlace: 'Más info', opciones: 'Opciones', total: 'Total',
       categoria: 'Categoría', uso: 'Uso', ejemplo: 'Ejemplo', alias: 'Alias',
       acceso: 'Acceso', espera: 'Espera',
     },

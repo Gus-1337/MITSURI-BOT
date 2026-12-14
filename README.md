@@ -93,6 +93,8 @@ Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **
 |---|---|
 | Nombre, dueño, prefijo, moneda | `config` |
 | La frase del menú y el pie de los mensajes | `config.theme.frase` / `config.theme.footer` |
+| El saludo, la bienvenida y el adorno del menú | `config.theme.saludo` / `bienvenida` / `divisor` |
+| Los títulos «BOT INFO» y «EXPLORA EL MENÚ» | `config.theme.infoTitulo` / `explorar` / `explorarTexto` |
 | Cualquier palabra o título del menú | `config.theme.labels` |
 | Los emojis (dueño, prefijo, comandos, ok, error…) | `config.theme.emojis` |
 | Cuántos comandos por página | `config.menu.porPagina` |
@@ -106,6 +108,12 @@ Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **
 theme: {
   frase: 'Dulce por fuera, fuerte por dentro.',
   footer: '',                        // vacío = "MITSURI-MD · Multi-Device"
+  saludo: 'Hola',                    // "Hola, Gus 🌸"
+  bienvenida: 'Qué bueno tenerte por aquí.',
+  infoTitulo: 'BOT INFO',
+  explorar: 'EXPLORA EL MENÚ',
+  explorarTexto: 'Elegí una categoría y te muestro todo lo que sé hacer.',
+  divisor: '✧ ─── ❀ ─── ✧',
   labels: { menu: 'MENÚ', dueno: 'Dueño', comandos: 'Comandos', total: 'Total' },
   emojis: { dueno: '👑', prefijo: '🔣', comandos: '📜', ok: '✅', error: '❌' },
 },
@@ -114,6 +122,8 @@ menu: {
   mostrarBanner: true,
 },
 ```
+
+Con `menuStyle: 'text'` el menú va sin lista desplegable (todo en el mensaje); con `'buttons'` salen botones. Por defecto es la lista con la imagen del bot arriba.
 
 Cambiás `menu: 'CATEGORÍAS'` y el menú dice CATEGORÍAS. Cambiás `dueno: 'Creador'` y el encabezado, el banner de arranque y `.help` lo dicen también.
 
