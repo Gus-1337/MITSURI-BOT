@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170" role="img" aria-label="Instalar, vincular, usar">
+  <defs>
+    <linearGradient id="linea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="170" rx="16" fill="#0d0d10"/>
+  <rect x="1" y="1" width="758" height="168" rx="15" fill="none" stroke="#27272a"/>
+  <g font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+    <g>
+      <rect x="28" y="34" width="196" height="102" rx="12" fill="#18181b" stroke="#3f3f46"/>
+      <circle cx="58" cy="64" r="15" fill="#f472b6"/>
+      <text x="58" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#0d0d10">1</text>
+      <text x="84" y="70" font-size="16" font-weight="600" fill="#fafafa">Instalar</text>
+      <text x="45" y="98" font-size="12.5" fill="#a1a1aa">git clone</text>
+      <text x="45" y="118" font-size="12.5" fill="#a1a1aa">npm install</text>
+    </g>
+    <g>
+      <rect x="282" y="34" width="196" height="102" rx="12" fill="#18181b" stroke="#3f3f46"/>
+      <circle cx="312" cy="64" r="15" fill="#c084fc"/>
+      <text x="312" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#0d0d10">2</text>
+      <text x="338" y="70" font-size="16" font-weight="600" fill="#fafafa">Vincular</text>
+      <text x="299" y="98" font-size="12.5" fill="#a1a1aa">QR o código de 8 dígitos</text>
+      <text x="299" y="118" font-size="12.5" fill="#a1a1aa">Dispositivos vinculados</text>
+    </g>
+    <g>
+      <rect x="536" y="34" width="196" height="102" rx="12" fill="#18181b" stroke="#3f3f46"/>
+      <circle cx="566" cy="64" r="15" fill="#34d399"/>
+      <text x="566" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#0d0d10">3</text>
+      <text x="592" y="70" font-size="16" font-weight="600" fill="#fafafa">Usar</text>
+      <text x="553" y="98" font-size="12.5" fill="#a1a1aa">.menu en cualquier chat</text>
+      <text x="553" y="118" font-size="12.5" fill="#a1a1aa">85 comandos en 14 carpetas</text>
+    </g>
+    <path d="M232 85 H272" stroke="url(#linea)" stroke-width="2.5" fill="none"/>
+    <path d="M272 85 l-8 -5 v10 z" fill="#c084fc"/>
+    <path d="M486 85 H526" stroke="url(#linea)" stroke-width="2.5" fill="none"/>
+    <path d="M526 85 l-8 -5 v10 z" fill="#34d399"/>
+  </g>
+</svg>

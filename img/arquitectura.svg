@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Cómo se arma el bot">
+  <rect width="760" height="250" rx="16" fill="#0d0d10"/>
+  <rect x="1" y="1" width="758" height="248" rx="15" fill="none" stroke="#27272a"/>
+  <g font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+    <text x="28" y="36" font-size="13" letter-spacing="3" fill="#6b7280">ESTRUCTURA</text>
+
+    <rect x="28" y="56" width="216" height="70" rx="10" fill="#18181b" stroke="#3f3f46"/>
+    <text x="46" y="84" font-size="14" font-weight="700" fill="#f9a8d4">config.ts</text>
+    <text x="46" y="106" font-size="12" fill="#a1a1aa">nombre, dueño, prefijo, APIs</text>
+
+    <rect x="28" y="146" width="216" height="70" rx="10" fill="#18181b" stroke="#3f3f46"/>
+    <text x="46" y="174" font-size="14" font-weight="700" fill="#c084fc">commands/</text>
+    <text x="46" y="196" font-size="12" fill="#a1a1aa">85 comandos, 14 carpetas</text>
+
+    <rect x="290" y="56" width="196" height="160" rx="10" fill="#18181b" stroke="#3f3f46"/>
+    <text x="308" y="84" font-size="14" font-weight="700" fill="#fafafa">lib/</text>
+    <text x="308" y="110" font-size="12" fill="#a1a1aa">loader · menu · api</text>
+    <text x="308" y="132" font-size="12" fill="#a1a1aa">pairing · subbot</text>
+    <text x="308" y="154" font-size="12" fill="#a1a1aa">handler · db</text>
+    <text x="308" y="176" font-size="12" fill="#a1a1aa">config-engine</text>
+    <text x="308" y="198" font-size="12" fill="#a1a1aa">quiet · runtime</text>
+
+    <rect x="532" y="56" width="200" height="70" rx="10" fill="#18181b" stroke="#3f3f46"/>
+    <text x="550" y="84" font-size="14" font-weight="700" fill="#6ee7b7">bot.ts</text>
+    <text x="550" y="106" font-size="12" fill="#a1a1aa">socket, vinculación, lock</text>
+
+    <rect x="532" y="146" width="200" height="70" rx="10" fill="#18181b" stroke="#3f3f46"/>
+    <text x="550" y="174" font-size="14" font-weight="700" fill="#6ee7b7">WhatsApp</text>
+    <text x="550" y="196" font-size="12" fill="#a1a1aa">Multi-Device · Baileys</text>
+
+    <path d="M244 91 H282" stroke="#52525b" stroke-width="2" fill="none"/>
+    <path d="M282 91 l-7 -4 v8 z" fill="#52525b"/>
+    <path d="M244 181 H270 V120 H282" stroke="#52525b" stroke-width="2" fill="none"/>
+    <path d="M282 120 l-7 -4 v8 z" fill="#52525b"/>
+    <path d="M486 136 H510 V91 H524" stroke="#52525b" stroke-width="2" fill="none"/>
+    <path d="M524 91 l-7 -4 v8 z" fill="#52525b"/>
+    <path d="M486 150 H510 V181 H524" stroke="#52525b" stroke-width="2" fill="none"/>
+    <path d="M524 181 l-7 -4 v8 z" fill="#52525b"/>
+  </g>
+</svg>
