@@ -10,5 +10,4 @@ export default apiCommand({
   requireUrl: true,
   as: 'document',
   cooldown: 10,
-  caption: '📥 Descargar repositorio de GitHub en ZIP',
 });

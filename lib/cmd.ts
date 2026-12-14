@@ -31,7 +31,7 @@ export interface ApiCommandOptions {
   params?: (ctx: CommandContext, raw: string) => Record<string, string | number | undefined>;
   /** Cómo enviar el resultado al chat. */
   as?: 'image' | 'video' | 'audio' | 'document' | 'text';
-  /** Caption fijo o dinámico. */
+  /** Caption fijo o dinámico. Por defecto usa `description`. */
   caption?: string | ((ctx: CommandContext) => string);
   /** Formatea el JSON a texto (útil para búsquedas / IA). */
   format?: (json: any, ctx: CommandContext) => string;
@@ -44,7 +44,8 @@ export function apiCommand(opts: ApiCommandOptions): Command {
     category: opts.category,
     description: opts.description,
     usage: opts.usage,
-    example: opts.example,
+    // Si no lo escribís, el ejemplo se arma solo:  .nombre <uso>
+    example: opts.example ?? `${bot.prefix}${opts.name}${opts.usage ? ` ${opts.usage}` : ''}`,
     access: opts.access ?? 'all',
     cooldown: opts.cooldown,
     hidden: opts.hidden,
@@ -64,7 +65,8 @@ export function apiCommand(opts: ApiCommandOptions): Command {
       if (opts.params) params = { ...params, ...opts.params(ctx, raw) };
       const result = await ctx.api(opts.endpoint, params);
       if (opts.format) return ctx.reply(opts.format(result.json, ctx));
-      const caption = typeof opts.caption === 'function' ? opts.caption(ctx) : opts.caption;
+      const caption = typeof opts.caption === 'function' ? opts.caption(ctx)
+        : opts.caption ?? opts.description;
       return ctx.sendApiResult(result, { as: opts.as, caption });
     },
   };

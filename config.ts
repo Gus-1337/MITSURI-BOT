@@ -3,9 +3,21 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import chalk from 'chalk';
 import { mountConfig } from './lib/config-engine.js';
+import { endpoints } from './lib/endpoints.js';
+
+export { endpoints };
 import type { EndpointDef } from './lib/config-types.js';
 
 export type { ApiConfig, ApiName, EndpointDef, EndpointProvider, CategoryConfig } from './lib/config-types.js';
+
+/* ════════════════════════════════════════════════════════════════════════
+   MITSURI-MD · CONFIG
+   Acá se cambia todo: nombre, prefijo, dueño, banners, links, menú y APIs.
+   Guardás el archivo y se aplica solo, sin reiniciar.
+   Los endpoints de las APIs viven en `lib/endpoints.ts`.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ─── 1 · APIs ─────────────────────────────────────────────────────────── */
 
 const ownerNumbers = new Set([
   '51926519334',
@@ -37,44 +49,42 @@ declare global {
   var APIs: Record<string, { url: string; key: string | null }>;
 }
 
+/* ─── 2 · EL BOT ───────────────────────────────────────────────────────── */
+
+// Imágenes de los banners (varias categorías comparten la misma)
+const IMG = {
+  gus:    'https://cdn.dix.lat/me/g31n_20260927-c91x-glg3-4178.jpg',
+  ia:     'https://cdn.dix.lat/me/h7xu_20260927-c91x-2x9p-d0ab.jpg',
+  dl:     'https://cdn.dix.lat/me/c8a7_20260927-c91x-xs62-7697.jpg',
+  perfil: 'https://cdn.dix.lat/me/ellu_20260927-c91x-gnxo-633a.png',
+  extra:  'https://cdn.dix.lat/me/q2se_20261008-r2x1-0f9o-f489.jpg',
+  base:   'https://u.pone.rs/djdhfkyy.jpg',
+};
+
 export const config = {
+  // Identidad
   botName: process.env.BOT_NAME || 'MITSURI-MD',
   devName: process.env.OWNER_NAME || 'GUS',
   prefix: process.env.BOT_PREFIX || '.',
   owner: ownerNumbers,
+  coin: 'coins',
   banner: 'https://d0mwa043ankuvadx.public.blob.vercel-storage.com/nyx/oSDc1z4.jpeg',
   icon: 'https://d0mwa043ankuvadx.public.blob.vercel-storage.com/nyx/oSDc1z4.jpeg',
-  coin: 'coins',
+  api: { url: 'https://api.stellarwa.xyz', key: process.env.STELLAR_API_KEY || 'proyectsV2' },
 
-  api: {
-    url: 'https://api.stellarwa.xyz',
-    key: process.env.STELLAR_API_KEY || 'proyectsV2',
-  },
-
+  // Banners de cada categoría (el que no esté usa `banner`)
   banners: {
-    main:      'https://cdn.dix.lat/me/g31n_20260927-c91x-glg3-4178.jpg',
-    info:      'https://cdn.dix.lat/me/h7xu_20260927-c91x-2x9p-d0ab.jpg',
-    download:  'https://cdn.dix.lat/me/c8a7_20260927-c91x-xs62-7697.jpg',
-    profile:   'https://cdn.dix.lat/me/ellu_20260927-c91x-gnxo-633a.png',
-    admin:     'https://u.pone.rs/djdhfkyy.jpg',
-    stickers:  'https://u.pone.rs/djdhfkyy.jpg',
-    tools:     'https://u.pone.rs/djdhfkyy.jpg',
-    utils:     'https://u.pone.rs/djdhfkyy.jpg',
-    fun:       'https://u.pone.rs/djdhfkyy.jpg',
-    game:      'https://u.pone.rs/djdhfkyy.jpg',
-    economy:   'https://u.pone.rs/djdhfkyy.jpg',
-    gacha:     'https://u.pone.rs/djdhfkyy.jpg',
-    anime:     'https://u.pone.rs/djdhfkyy.jpg',
-    nsfw:      'https://u.pone.rs/djdhfkyy.jpg',
-    otros:     'https://cdn.dix.lat/me/q2se_20261008-r2x1-0f9o-f489.jpg',
-    logo:      'https://cdn.dix.lat/me/q2se_20261008-r2x1-0f9o-f489.jpg',
-    ia:        'https://cdn.dix.lat/me/h7xu_20260927-c91x-2x9p-d0ab.jpg',
-    owner:     'https://cdn.dix.lat/me/g31n_20260927-c91x-glg3-4178.jpg',
-    subbot:    'https://cdn.dix.lat/me/q2se_20261008-r2x1-0f9o-f489.jpg',
-    perfil:    'https://cdn.dix.lat/me/ellu_20260927-c91x-gnxo-633a.png',
-    logomaker: 'https://cdn.dix.lat/me/q2se_20261008-r2x1-0f9o-f489.jpg',
+    main: IMG.gus,      owner: IMG.gus,
+    info: IMG.ia,       ia: IMG.ia,
+    download: IMG.dl,
+    profile: IMG.perfil, perfil: IMG.perfil,
+    logo: IMG.extra,    otros: IMG.extra,   subbot: IMG.extra, logomaker: IMG.extra,
+    admin: IMG.base,    stickers: IMG.base, tools: IMG.base,   utils: IMG.base,
+    fun: IMG.base,      game: IMG.base,     economy: IMG.base, gacha: IMG.base,
+    anime: IMG.base,    nsfw: IMG.base,
   },
 
+  // Link de cada categoría (el que no esté usa `links.default`)
   links: {
     default:  'https://github.com/Gus-1337/MITSURI-BOT',
     download: 'https://api.delirius.online/download',
@@ -85,123 +95,34 @@ export const config = {
     ia:       'https://api.stellarwa.xyz/home#endpoints',
   },
 
-  /* ══════════════════════════════════════════════════════════════
-     TEXTOS Y APARIENCIA · todo lo que ve la gente en WhatsApp
-     ══════════════════════════════════════════════════════════════ */
+  // Textos y apariencia
   theme: {
     frase: 'Dulce por fuera, fuerte por dentro.',
     footer: '',                       // vacío = "<nombre> · Multi-Device"
-
     emojis: {
       dueno: '👑', prefijo: '🔣', comandos: '📜', menu: '📂',
       ok: '✅', error: '❌', espera: '⏳', comando: '✨', url: '🌐',
     },
-
     labels: {
-      menu: 'MENÚ',
-      ayuda: 'AYUDA',
-      dueno: 'Dueño',
-      prefijo: 'Prefijo',
-      comandos: 'Comandos',
-      categorias: 'categorías',
-      entrar: 'Entrá con',
-      verMas: 'Ver más',
-      detalle: 'Detalle',
-      siguiente: 'Siguiente',
-      anterior: 'Anterior',
-      volver: 'Menú principal',
-      botonLista: 'Ver categorías',
-      enlace: 'Más info',
-      opciones: 'Opciones',
-      categoria: 'Categoría',
-      uso: 'Uso',
-      ejemplo: 'Ejemplo',
-      alias: 'Alias',
-      acceso: 'Acceso',
-      espera: 'Espera',
-      total: 'Total',
+      menu: 'MENÚ', ayuda: 'AYUDA', dueno: 'Dueño', prefijo: 'Prefijo', comandos: 'Comandos',
+      categorias: 'categorías', entrar: 'Entrá con', verMas: 'Ver más', detalle: 'Detalle',
+      siguiente: 'Siguiente', anterior: 'Anterior', volver: 'Menú principal',
+      botonLista: 'Ver categorías', enlace: 'Más info', opciones: 'Opciones', total: 'Total',
+      categoria: 'Categoría', uso: 'Uso', ejemplo: 'Ejemplo', alias: 'Alias',
+      acceso: 'Acceso', espera: 'Espera',
     },
   },
 
-  /* ══════════════════════════════════════════════════════════════
-     MENÚ · cómo se muestran las categorías y los comandos
-     ══════════════════════════════════════════════════════════════ */
+  // Menú
   menu: {
     porPagina: 10,        // comandos por página dentro de una categoría
     mostrarBanner: true,  // imagen de la categoría en modo lista/botones
   },
-
-  maxSubbots: 40,
-  mode: (process.env.BOT_MODE || 'public') as 'public' | 'private' | 'groups',
-  auth: (process.env.AUTH_METHOD || 'qr') as 'qr' | 'code',
-  pairingCode: process.env.PAIRING_CODE || '',
-  menuStyle: (process.env.MENU_STYLE || 'text') as 'list' | 'buttons' | 'text',
-  cooldown: 3,
-  autoReact: '🌸',
-  timezone: 'America/Lima',
-  sessionDir: process.env.SESSION_DIR || './session',
-  rejectCalls: true,
-  handleFromMe: true,
-  ignoreOldMessagesSeconds: 90,
-  maxMediaBytes: 30 * 1024 * 1024,
-  xpPerMessage: 2,
-  xpPerLevel: 100,
-  workMin: 50,
-  workMax: 250,
-  dailyReward: 500,
-  nsfwEnabled: false,
 };
 
-export const endpoints: Record<string, string[] | EndpointDef> = {
-  'anime.waifu':       ['delirius:/anime/waifu', 'delirius:/anime/neko', 'stellar:/anime/waifu'],
-  'anime.neko':        ['delirius:/anime/neko'],
-  'anime.foxgirl':     ['delirius:/anime/foxgirl'],
-  'anime.interaction': ['delirius:/reactions/{text}', 'stellar:/sfw/interaction?type={text}'],
-  'anime.info':        ['delirius:/anime/animeinfo?query={text}', 'delirius:/search/anilist?q={text}'],
-
-  'download.ytmp3':      ['delirius:/download/ytmp3?url={url}', 'stellar:/dl/ytmp3?url={url}'],
-  'download.ytmp4':      ['delirius:/download/ytmp4?url={url}&format=360p', 'stellar:/dl/ytmp4?url={url}'],
-  'download.tiktok':     ['delirius:/download/tiktok?url={url}', 'stellar:/dl/tiktok?url={url}'],
-  'download.instagram':  ['delirius:/download/instagram?url={url}', 'stellar:/dl/instagram?url={url}'],
-  'download.spotify':    ['delirius:/download/spotifydl?url={url}', 'stellar:/dl/spotify?url={url}'],
-  'download.facebook':   ['delirius:/download/facebook?url={url}', 'stellar:/dl/facebook?url={url}'],
-  'download.twitter':    ['delirius:/download/twitter?url={url}', 'stellar:/dl/twitter?url={url}'],
-  'download.mediafire':  ['delirius:/download/mediafire?url={url}', 'stellar:/dl/mediafire?url={url}'],
-  'download.soundcloud': ['delirius:/download/soundcloud?url={url}', 'stellar:/dl/soundcloud?url={url}'],
-  'download.gitclone':   ['delirius:/download/gitclone?url={url}'],
-
-  'search.youtube':   ['delirius:/search/ytsearch?q={text}', 'siputzx:/api/s/youtube?query={text}'],
-  'search.spotify':   ['delirius:/search/spotify?q={text}&limit=5'],
-  'search.lyrics':    ['delirius:/search/lyrics?query={text}'],
-  'search.pinterest': ['delirius:/search/pinterest?text={text}'],
-  'search.npm':       ['delirius:/search/npm?q={text}&limit=3', 'stellar:/tools/npmjs?q={text}'],
-  'search.wiki':      ['delirius:/search/wiki?q={text}&language=es'],
-  'search.playstore': ['delirius:/search/playstore?q={text}&limit=5&lang=es'],
-
-  'ia.chatgpt':  ['stellar:/ai/chatgpt?text={text}', 'delirius:/ia/chatgpt?q={text}'],
-  'ia.gemini':   ['delirius:/ia/gemini?query={text}', 'stellar:/ai/chatgpt?text={text}'],
-  'ia.deepseek': ['stellar:/ai/chatgpt?text={text}', 'delirius:/ia/chatgpt?q={text}'],
-  'ia.llama':    ['stellar:/ai/chatgpt?text={text}', 'delirius:/ia/chatgpt?q={text}'],
-
-  'canvas.brat':        ['stellar:/tools/brat?text={text}', 'delirius:/canvas/brat?text={text}'],
-  'canvas.ttp':         ['delirius:/canvas/ttp?text={text}'],
-  'canvas.attp':        ['delirius:/canvas/attp?text={text}'],
-  'canvas.ephoto':      ['delirius:/tools/ephoto?effect={effect}&text={text}'],
-  'canvas.createqr':    ['delirius:/canvas/createqr?text={text}'],
-  'canvas.quotly':      ['delirius:/canvas/quotly?image={image}&username={name}&text={text}', 'stellar:/tools/quotesticker?text={text}'],
-  'canvas.emojimix':    ['delirius:/tools/mixed?emoji1={emoji1}&emoji2={emoji2}', 'stellar:/tools/emojimix?emoji1={emoji1}&emoji2={emoji2}'],
-  'canvas.ship':        ['delirius:/canvas/ship?image1={image1}&image2={image2}&name1={name1}&name2={name2}&percentage={percentage}&text={text}'],
-  'canvas.book':        ['delirius:/canvas/book?text={text}&footer={footer}'],
-  'canvas.bratvideo':   ['delirius:/canvas/bratvideo?text={text}'],
-
-  'tools.translate':  ['popcat:/v2/translate?text={text}&to={language}', 'delirius:/tools/translate?text={text}&language={language}'],
-  'tools.ssweb':      ['delirius:/tools/ssweb?url={url}', 'stellar:/tools/ssweb?url={url}'],
-  'tools.short':      ['stellar:/short/tinyurl?url={url}', 'delirius:/shorten/tinyurl?url={url}'],
-  'tools.github':     ['stellar:/stalking/github?username={text}'],
-  'tools.weather':    ['delirius:/ia/weather?query={text}'],
-  'tools.random':     ['delirius:/random/{type}'],
-  'tools.checknsfw':  ['delirius:/tools/checknsfw?image={url}'],
-};
+/* ─── 3 · CATEGORÍAS DEL MENÚ ──────────────────────────────────────────── */
+/* e = emoji · n = nombre · d = descripción · f = carpeta · o = orden
+   only = qué comandos entran (para las que comparten carpeta)              */
 
 export const CATEGORIAS: Record<string, { e: string; n: string; d: string; f: string; o: number; only?: string[] }> = {
   main:      { e: '🌸', n: 'Principal',    d: 'Menú, ayuda e información',       f: 'main',      o: 1 },
@@ -224,6 +145,8 @@ export const CATEGORIAS: Record<string, { e: string; n: string; d: string; f: st
   otros:     { e: '📦', n: 'Otros',        d: 'Extras y moderación',              f: 'subbot',    o: 18, only: ['serbot', 'subbots', 'delsubbot'] },
   nsfw:      { e: '🔞', n: 'NSFW',         d: 'Bloqueado por defecto',            f: 'nsfw',      o: 19 },
 };
+
+/* ─── 4 · MOTOR (no hace falta tocar nada de acá para abajo) ───────────── */
 
 const engine = mountConfig({ config, endpoints, categorias: CATEGORIAS, APIs: global.APIs });
 

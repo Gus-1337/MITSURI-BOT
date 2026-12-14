@@ -55,16 +55,16 @@ export function mountConfig(state: ConfigState) {
         extraJids: [...c.owner].map((n: string) => `${n}@s.whatsapp.net`),
         numbers: new Set(c.owner),
       },
-      mode: c.mode,
-      auth: c.auth,
-      pairingCode: c.pairingCode,
-      sessionDir: c.sessionDir,
-      timezone: c.timezone,
+      mode: c.mode ?? (process.env.BOT_MODE || 'public'),
+      auth: c.auth ?? (process.env.AUTH_METHOD || 'qr'),
+      pairingCode: c.pairingCode ?? process.env.PAIRING_CODE ?? '',
+      sessionDir: c.sessionDir ?? (process.env.SESSION_DIR || './session'),
+      timezone: c.timezone ?? 'America/Lima',
       language: 'es',
-      handleFromMe: c.handleFromMe,
-      ignoreOldMessagesSeconds: c.ignoreOldMessagesSeconds,
-      rejectCalls: c.rejectCalls,
-      autoReact: c.autoReact,
+      handleFromMe: c.handleFromMe ?? true,
+      ignoreOldMessagesSeconds: c.ignoreOldMessagesSeconds ?? 90,
+      rejectCalls: c.rejectCalls ?? true,
+      autoReact: c.autoReact ?? '🌸',
     };
   }
 
@@ -97,7 +97,7 @@ export function mountConfig(state: ConfigState) {
     const m = c.menu || {};
     const t = buildTheme();
     return {
-      style: c.menuStyle,
+      style: c.menuStyle ?? (process.env.MENU_STYLE || 'text'),
       perPage: Number(m.porPagina) > 0 ? Number(m.porPagina) : 10,
       showBanner: m.mostrarBanner !== false,
       buttonsPerPage: 3,
@@ -111,15 +111,15 @@ export function mountConfig(state: ConfigState) {
   function buildLimits() {
     const c = cfg();
     return {
-      cooldown: c.cooldown,
-      maxMediaBytes: c.maxMediaBytes,
+      cooldown: c.cooldown ?? 3,
+      maxMediaBytes: c.maxMediaBytes ?? 30 * 1024 * 1024,
       maxTextLength: 4000,
-      xpPerMessage: c.xpPerMessage,
-      xpPerLevel: c.xpPerLevel,
-      workMin: c.workMin,
-      workMax: c.workMax,
-      dailyReward: c.dailyReward,
-      nsfwEnabled: c.nsfwEnabled,
+      xpPerMessage: c.xpPerMessage ?? 2,
+      xpPerLevel: c.xpPerLevel ?? 100,
+      workMin: c.workMin ?? 50,
+      workMax: c.workMax ?? 250,
+      dailyReward: c.dailyReward ?? 500,
+      nsfwEnabled: c.nsfwEnabled ?? false,
     };
   }
 

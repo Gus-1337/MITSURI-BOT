@@ -184,8 +184,8 @@ async function elegirVinculacion(): Promise<void> {
   }
 
   process.env.AUTH_METHOD = usarCodigo ? 'code' : 'qr';
-  config.auth = usarCodigo ? 'code' : 'qr';
-  bot.auth = config.auth;
+  (config as any).auth = usarCodigo ? 'code' : 'qr';
+  bot.auth = (config as any).auth;
   console.log(chalk.green(`   ✔ ${usarCodigo ? 'Opción 2 · Código de 8 dígitos' : 'Opción 1 · Código QR'}\n`));
 
   if (!usarCodigo) return;
@@ -212,7 +212,7 @@ async function elegirVinculacion(): Promise<void> {
   if (!numero) {
     console.error('❌ Para el código define PAIRING_NUMBER en .env o un número en config.ts.');
     process.env.AUTH_METHOD = 'qr';
-    config.auth = 'qr';
+    (config as any).auth = 'qr';
     bot.auth = 'qr';
     return;
   }

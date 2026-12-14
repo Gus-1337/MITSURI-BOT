@@ -10,5 +10,4 @@ export default apiCommand({
   requireUrl: true,
   as: 'video',
   cooldown: 10,
-  caption: '📥 Descargar video de YouTube',
 });

@@ -10,5 +10,4 @@ export default apiCommand({
   require: true,
   as: 'text',
   cooldown: 8,
-  caption: '🐋 *Pregúntale a DeepSeek V3*',
 });

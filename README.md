@@ -91,8 +91,8 @@ Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **
 | Cuántos comandos por página | `config.menu.porPagina` |
 | Categorías (nombre, emoji, orden, qué comandos entran) | `CATEGORIAS` |
 | Banners y enlaces de cada categoría | `banners` / `links` |
-| APIs y endpoints con fallback | `global.APIs` / `endpoints` |
-| Monedas, XP, cooldown, límite de sub-bots | `cooldown`, `xpPerMessage`, `dailyReward`, `maxSubbots` |
+| APIs (url + key) | `global.APIs` |
+| Endpoints de las APIs (rutas y fallback) | `lib/endpoints.ts` |
 | Prefijo, banner o nombre sin abrir archivos | `.setprefix`, `.setbanner`, `.setbotname` |
 
 ```ts
@@ -109,6 +109,10 @@ menu: {
 ```
 
 Cambiás `menu: 'CATEGORÍAS'` y el menú dice CATEGORÍAS. Cambiás `dueno: 'Creador'` y el encabezado, el banner de arranque y `.help` lo dicen también.
+
+`config.ts` queda en tres bloques: **APIs**, **el bot** (identidad, banners, links, textos y menú) y **categorías**. Los endpoints de las APIs van aparte, en `lib/endpoints.ts`, para que el config no se llene de rutas.
+
+**Ajustes finos** (cooldown, XP, monedas, límite de sub-bots, modo público/privado) ya tienen un valor sensato por defecto: si querés cambiarlos, agregás la clave al config (`cooldown: 5`, `maxSubbots: 80`, `mode: 'private'`…) y listo.
 
 Comandos nuevos: creás el archivo en la carpeta que corresponde y listo, el loader lo encuentra solo (`.reload` si el bot está corriendo).
 
@@ -129,6 +133,7 @@ MITSURI-BOT/
 │                 logomaker main nsfw owner perfil stickers subbot tools
 ├── lib/          loader · menu · api · buttons · cmd · config-engine
 │                 pairing · subbot · respond · db · sharp · quiet
+│                 endpoints.ts ← rutas de las APIs con fallback
 ├── config.ts     dueño, prefijo, banners, APIs, categorías
 ├── bot.ts        socket, vinculación, lock de instancia
 ├── handler.ts    mensajes, permisos, cooldown, grupos
@@ -146,10 +151,15 @@ MITSURI-BOT/
 global.APIs = { stellar: { url: 'https://api.stellarwa.xyz', key: 'proyectsV2' } };
 
 export const config = {
-  botName: 'MITSURI-MD', devName: 'GUS', prefix: '.',
-  mode: 'public', auth: 'qr', menuStyle: 'text', cooldown: 3, autoReact: '🌸',
+  botName: 'MITSURI-MD', devName: 'GUS', prefix: '.', coin: 'coins',
+  banner: 'https://.../banner.jpg',
+  banners: { main: IMG.gus, download: IMG.dl },
+  links:   { default: 'https://github.com/Gus-1337/MITSURI-BOT' },
+  theme:   { frase: 'Dulce por fuera...', labels: { menu: 'MENÚ' } },
+  menu:    { porPagina: 10, mostrarBanner: true },
 };
 
+// lib/endpoints.ts
 export const endpoints = {
   'download.ytmp3': ['delirius:/download/ytmp3?url={url}', 'stellar:/dl/ytmp3?url={url}'],
 };
@@ -176,7 +186,7 @@ export default apiCommand({
 });
 ```
 
-La carpeta define la categoría; `.reload` recarga sin reiniciar.
+La categoría sale de la carpeta y el ejemplo se arma solo (`.hola <nombre>`). `.reload` recarga sin reiniciar.
 
 </details>
 

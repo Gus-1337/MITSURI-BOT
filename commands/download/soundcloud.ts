@@ -10,5 +10,4 @@ export default apiCommand({
   requireUrl: true,
   as: 'audio',
   cooldown: 10,
-  caption: '📥 Descargar audio de SoundCloud',
 });
