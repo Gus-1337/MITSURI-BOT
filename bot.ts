@@ -34,6 +34,7 @@ import { applySettings } from './lib/settings.js';
 import { setMainSocket } from './lib/runtime.js';
 import { restoreSubs, setSubMessageHandler, setSubWaVersion } from './lib/subbot.js';
 import { sleep } from './lib/utils.js';
+import { ytdlpDisponible } from './lib/ytdl.js';
 
 const logger = P({ level: process.env.LOG_LEVEL || 'silent' });
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -95,6 +96,10 @@ function banner(): void {
   linea(em.prefijo ?? '🔣', et.prefijo ?? 'Prefijo', bot.prefixes.join(' '));
   linea(em.comandos ?? '🧩', et.comandos ?? 'Comandos', String(commandCount()));
   linea('📲', 'Vinculación', bot.auth === 'code' ? `código de 8 dígitos (+${numeroVinculacion || bot.owner.number})` : 'QR en terminal');
+  ytdlpDisponible().then((ok) => {
+    if (!ok) console.log('   ⚠️  yt-dlp no instalado: `.play` y `.ytmp4` no van a bajar de YouTube.');
+    if (!ok) console.log('       Termux: pkg install -y yt-dlp ffmpeg   ·   o desde WhatsApp: .fixdeps');
+  }).catch(() => {});
   console.log(`  ${'─'.repeat(40)}\n`);
 }
 

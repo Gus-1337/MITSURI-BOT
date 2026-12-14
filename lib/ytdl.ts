@@ -78,14 +78,49 @@ export async function ffmpegDisponible(): Promise<boolean> {
   return conFfmpeg;
 }
 
+/** ¿Estamos en Termux? (Android) */
+export function esTermux(): boolean {
+  return Boolean(process.env.TERMUX_VERSION || process.env.PREFIX?.includes('com.termux'));
+}
+
+/**
+ * Instala yt-dlp (+ ffmpeg en Termux) desde el propio bot.
+ * Devuelve la salida del instalador para poder mostrarla.
+ */
+export async function instalarYtDlp(): Promise<{ ok: boolean; salida: string }> {
+  const ordenes: [string, string[]][] = esTermux()
+    ? [['pkg', ['install', '-y', 'yt-dlp', 'ffmpeg']]]
+    : [['python3', ['-m', 'pip', 'install', '-U', '--break-system-packages', 'yt-dlp']],
+       ['pip', ['install', '-U', 'yt-dlp']],
+       ['pip3', ['install', '-U', 'yt-dlp']]];
+  let salida = '';
+  for (const [bin, args] of ordenes) {
+    try {
+      salida = await correr(bin, args, 240_000);
+      disponible = null;
+      binario = null;
+      conFfmpeg = null;
+      const ok = await ytdlpDisponible();
+      return { ok, salida: salida.slice(-600) };
+    } catch (error) {
+      salida = (error as Error).message.slice(-400);
+    }
+  }
+  disponible = null;
+  binario = null;
+  return { ok: false, salida };
+}
+
 /** yt-dlp no viene con el bot: mensaje claro para quien lo instala. */
 export const AYUDA_YTDLP = [
   '📥 *Falta yt-dlp para bajar de YouTube*',
   '',
+  'La API pública de YouTube está caída, así que el bot baja con **yt-dlp**:',
+  '',
   '_Termux:_ `pkg install -y yt-dlp ffmpeg`',
   '_PC:_ `pip install -U yt-dlp`',
   '',
-  '_Después reiniciá el bot._',
+  '⚡ El dueño puede hacerlo desde acá con `.fixdeps`.',
 ].join('\n');
 
 export const AYUDA_FFMPEG = [

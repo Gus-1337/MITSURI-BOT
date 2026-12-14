@@ -27,6 +27,10 @@ pkg install -y yt-dlp ffmpeg      # Termux (lo hace install-termux.sh)
 pip install -U yt-dlp             # PC  (+ ffmpeg de tu sistema)
 ```
 
+Desde WhatsApp: el dueño manda **`.fixdeps`** y el bot instala yt-dlp + ffmpeg solo (en Termux
+usa `pkg`, en PC `pip`) y avisa cuando ya puede descargar, sin reiniciar. Si falta, al arrancar
+la consola lo dice.
+
 <div align="center">
 
 <img src="img/flujo.svg" alt="Instalar · Vincular · Usar" width="100%">

@@ -23,7 +23,10 @@ const command: Command = {
       }
     }
 
-    // 2) La API de siempre (por si yt-dlp no está o falla con ese video).
+    // Sin yt-dlp no hay de dónde bajar: la API de YouTube está caída. Aviso claro.
+    if (!(await ytdlpDisponible())) return ctx.reply(AYUDA_YTDLP);
+
+    // 2) La API de siempre (por si yt-dlp falla con ese video puntual).
     const url = extractUrl(raw);
     if (url) {
       const result = await ctx.api('download.ytmp3', { url });

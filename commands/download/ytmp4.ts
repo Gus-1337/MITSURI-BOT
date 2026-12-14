@@ -24,6 +24,8 @@ const command: Command = {
       }
     }
 
+    if (!(await ytdlpDisponible())) return ctx.reply(AYUDA_YTDLP);
+
     const result = await ctx.api('download.ytmp4', { url });
     return ctx.sendApiResult(result, { as: 'video', caption: '🎬 *MITSURI-MD* · Video' });
   },
