@@ -10,7 +10,7 @@
 
     <rect x="28" y="146" width="216" height="70" rx="10" fill="#18181b" stroke="#3f3f46"/>
     <text x="46" y="174" font-size="14" font-weight="700" fill="#c084fc">commands/</text>
-    <text x="46" y="196" font-size="12" fill="#a1a1aa">65 comandos, 13 carpetas</text>
+    <text x="46" y="196" font-size="12" fill="#a1a1aa">67 comandos, 13 carpetas</text>
 
     <rect x="290" y="56" width="196" height="160" rx="10" fill="#18181b" stroke="#3f3f46"/>
     <text x="308" y="84" font-size="14" font-weight="700" fill="#fafafa">lib/</text>

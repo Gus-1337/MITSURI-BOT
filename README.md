@@ -2,7 +2,7 @@
 
 <img src="img/mitsuri-titulo.svg" alt="MITSURI-MD" width="100%">
 
-**WhatsApp Multi-Device · 65 comandos · menú por categorías · config plano**
+**WhatsApp Multi-Device · 67 comandos · menú por categorías · config plano**
 
 <a href="#-arrancar"><img src="https://img.shields.io/badge/Node-20%2B-34d399?style=for-the-badge&labelColor=0d0d10" alt="Node 20+"></a>
 <a href="#-menú"><img src="https://img.shields.io/badge/menú-texto%20limpio-f472b6?style=for-the-badge&labelColor=0d0d10" alt="Menú"></a>
@@ -83,7 +83,7 @@ Dos, las que responden hoy: **Stellar Labs** (IA, descargas, stickers y herramie
 bash update.sh      # git pull + npm install + sesión limpia + arrancar
 ```
 
-Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **sin reiniciar**, respalda tus commits locales, recarga los 65 comandos en caliente y sólo pide reinicio si se tocó el motor (`lib/`, `bot.ts`, `handler.ts`).
+Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **sin reiniciar**, respalda tus commits locales, recarga los 67 comandos en caliente y sólo pide reinicio si se tocó el motor (`lib/`, `bot.ts`, `handler.ts`).
 
 ## ✏️ Editar el bot
 
@@ -147,7 +147,7 @@ Comandos nuevos: creás el archivo en la carpeta que corresponde y listo, el loa
 
 ```text
 MITSURI-BOT/
-├── commands/     65 comandos · admin anime download economy fun ia
+├── commands/     67 comandos · admin anime download economy fun ia
 │                 logomaker main nsfw owner perfil stickers subbot tools
 ├── lib/          loader · menu · api · buttons · cmd · config-engine
 │                 pairing · subbot · respond · db · sharp · quiet
