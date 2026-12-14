@@ -25,7 +25,18 @@ const command: Command = {
             ? '_Probá a mano:_ `pkg install -y yt-dlp ffmpeg`'
             : '_Probá a mano:_ `pip install -U yt-dlp`'),
     ];
-    if (!r.ok && r.salida) lineas.push('', `\`\`\`${r.salida.slice(-300)}\`\`\``);
+    if (!r.ok) {
+      lineas.push(
+        '',
+        '*Qué se intentó:*',
+        '`pkg install -y yt-dlp` · `apt-get install -y yt-dlp` · `pip install -U yt-dlp` · descarga del binario oficial',
+        '',
+        '_A mano, lo más rápido:_',
+        '`pkg install -y yt-dlp ffmpeg`  _(Termux)_',
+        '`pip install -U yt-dlp`  _(PC)_',
+      );
+      if (r.salida) lineas.push('', `\`\`\`${r.salida.slice(-300)}\`\`\``);
+    }
     await ctx.react(ahora ? '✅' : '❌');
     return ctx.reply(lineas.join('\n'));
   },

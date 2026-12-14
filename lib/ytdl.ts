@@ -8,6 +8,7 @@
  * Así `.play` y `.ytmp4` funcionan aunque el servicio de la API esté caído.
  */
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,7 +23,19 @@ export interface Descarga {
   tamaño: number;
 }
 
-const BINARIOS = ['yt-dlp', 'yt-dlp.exe', 'youtube-dl'];
+/** Carpeta del bot, para dejar ahí el binario descargado. */
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const RUTA_LOCAL = path.join(RAIZ, 'bin', 'yt-dlp');
+
+const BINARIOS = [
+  RUTA_LOCAL,
+  'yt-dlp',
+  process.env.PREFIX ? path.join(process.env.PREFIX, 'bin', 'yt-dlp') : '/data/data/com.termux/files/usr/bin/yt-dlp',
+  '/usr/local/bin/yt-dlp',
+  '/usr/bin/yt-dlp',
+  'yt-dlp.exe',
+  'youtube-dl',
+];
 const ESPERA_MAX = 240_000;
 
 let disponible: boolean | null = null;
@@ -83,32 +96,84 @@ export function esTermux(): boolean {
   return Boolean(process.env.TERMUX_VERSION || process.env.PREFIX?.includes('com.termux'));
 }
 
+/** Binario estático que corresponde a esta máquina (para el plan B). */
+function binarioEstatico(): string {
+  const arch = process.arch;
+  const plataforma = process.platform;
+  if (plataforma === 'android' || esTermux()) {
+    return arch === 'arm64' ? 'yt-dlp_linux_aarch64' : 'yt-dlp_linux_armv7l';
+  }
+  if (plataforma === 'linux') return arch === 'arm64' ? 'yt-dlp_linux_aarch64' : 'yt-dlp_linux';
+  if (plataforma === 'darwin') return 'yt-dlp_macos';
+  return 'yt-dlp.exe';
+}
+
+/** Plan B: baja el ejecutable oficial a `bin/` (no necesita python ni permisos). */
+async function descargarBinario(): Promise<string> {
+  const destino = RUTA_LOCAL;
+  await fs.mkdir(path.dirname(destino), { recursive: true });
+  const url = `https://github.com/yt-dlp/yt-dlp/releases/latest/download/${binarioEstatico()}`;
+  const nombre = binarioEstatico() === 'yt-dlp.exe' ? 'yt-dlp.exe' : 'yt-dlp';
+  const ruta = path.join(path.dirname(destino), nombre);
+  const intentos: [string, string[]][] = [
+    ['curl', ['-L', '--fail', '--max-time', '180', '-o', ruta, url]],
+    ['wget', ['-O', ruta, url]],
+  ];
+  for (const [bin, args] of intentos) {
+    try {
+      await correr(bin, args, 200_000);
+      await fs.chmod(ruta, 0o755).catch(() => {});
+      const prueba = await fs.stat(ruta).catch(() => null);
+      if (prueba && prueba.size > 1_000_000) return ruta;
+    } catch { /* siguiente */ }
+  }
+  throw new Error('No se pudo descargar el binario (¿sin curl/wget?).');
+}
+
 /**
- * Instala yt-dlp (+ ffmpeg en Termux) desde el propio bot.
- * Devuelve la salida del instalador para poder mostrarla.
+ * Instala yt-dlp desde el propio bot, probando todo lo que puede existir:
+ * pkg (Termux) → apt (Linux) → pip → binario estático en `bin/`.
  */
 export async function instalarYtDlp(): Promise<{ ok: boolean; salida: string }> {
-  const ordenes: [string, string[]][] = esTermux()
-    ? [['pkg', ['install', '-y', 'yt-dlp', 'ffmpeg']]]
-    : [['python3', ['-m', 'pip', 'install', '-U', '--break-system-packages', 'yt-dlp']],
-       ['pip', ['install', '-U', 'yt-dlp']],
-       ['pip3', ['install', '-U', 'yt-dlp']]];
-  let salida = '';
+  // En Termux el PATH puede venir vacío (PM2, otros lanzadores): se prueba
+  // también la ruta absoluta de `pkg`.
+  const pkgTermux = process.env.PREFIX ? path.join(process.env.PREFIX, 'bin', 'pkg') : '/data/data/com.termux/files/usr/bin/pkg';
+  const ordenes: [string, string[]][] = [
+    ['pkg', ['install', '-y', 'yt-dlp', 'ffmpeg']],
+    [pkgTermux, ['install', '-y', 'yt-dlp', 'ffmpeg']],
+    ['apt-get', ['install', '-y', 'yt-dlp']],
+    ['pip3', ['install', '-U', 'yt-dlp']],
+    ['pip', ['install', '-U', 'yt-dlp']],
+    ['python3', ['-m', 'pip', 'install', '-U', '--break-system-packages', 'yt-dlp']],
+  ];
+  const errores: string[] = [];
   for (const [bin, args] of ordenes) {
     try {
-      salida = await correr(bin, args, 240_000);
-      disponible = null;
-      binario = null;
-      conFfmpeg = null;
-      const ok = await ytdlpDisponible();
-      return { ok, salida: salida.slice(-600) };
+      const salida = await correr(bin, args, 240_000);
+      reiniciarCache();
+      if (await ytdlpDisponible()) return { ok: true, salida: salida.slice(-600) };
+      errores.push(`${bin}: se ejecutó pero yt-dlp no quedó disponible`);
     } catch (error) {
-      salida = (error as Error).message.slice(-400);
+      errores.push(`${bin}: ${(error as Error).message.slice(0, 90)}`);
     }
   }
+  // Plan B: el binario oficial dentro de la carpeta del bot.
+  try {
+    const ruta = await descargarBinario();
+    reiniciarCache();
+    if (await ytdlpDisponible()) return { ok: true, salida: `Descargado en ${ruta}` };
+    errores.push('binario: se descargó pero no se pudo ejecutar');
+  } catch (error) {
+    errores.push(`binario: ${(error as Error).message.slice(0, 90)}`);
+  }
+  reiniciarCache();
+  return { ok: false, salida: errores.join('\n') };
+}
+
+function reiniciarCache(): void {
   disponible = null;
   binario = null;
-  return { ok: false, salida };
+  conFfmpeg = null;
 }
 
 /** yt-dlp no viene con el bot: mensaje claro para quien lo instala. */
