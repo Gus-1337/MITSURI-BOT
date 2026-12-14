@@ -47,9 +47,10 @@ function quotedOptions(quoted?: Message | boolean): any {
 
 /** Fallback legible: lista numerada con los comandos que se pueden escribir. */
 function fallbackText(opts: ButtonsOptions): string {
+  const t = (theme as any).labels || {};
   const lines = opts.buttons.map((b, i) => `│ ${i + 1}️⃣ ${b.label} → \`${b.id}\``).join('\n');
   const link = opts.link ? `\n╰ 🔗 ${opts.link.label}: ${opts.link.url}` : '';
-  return `${opts.text}\n\n╭─ *Opciones*\n${lines}${link}\n\n_Escribe el comando si tu WhatsApp no muestra los botones._`;
+  return `${opts.text}\n\n╭─ *${t.opciones ?? 'Opciones'}*\n${lines}${link}\n\n_Escribe el comando si tu WhatsApp no muestra los botones._`;
 }
 
 /** Envía un mensaje con botones rápidos (quick_reply) + opcional botón URL. */

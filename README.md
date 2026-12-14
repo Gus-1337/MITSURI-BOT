@@ -80,16 +80,35 @@ Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **
 
 ## ✏️ Editar el bot
 
-Todo lo que se toca a diario está en **`config.ts`** y se aplica **al guardar**, sin reiniciar:
+**Todo se maneja desde `config.ts`**, y se aplica **al guardar**, sin reiniciar. No hace falta tocar el motor ni buscar textos por el código:
 
 | Querés cambiar | Dónde |
 |---|---|
-| Nombre, dueño, prefijo, moneda | `config.ts` → `config` |
-| Categorías del menú (nombre, emoji, orden) | `config.ts` → `CATEGORIAS` |
-| APIs y endpoints | `config.ts` → `global.APIs` / `endpoints` |
-| Banners y enlaces de cada categoría | `config.ts` → `banners` / `links` |
-| Un comando | su archivo en `commands/<categoría>/` |
-| Prefijo, banner o nombre desde WhatsApp | `.setprefix`, `.setbanner`, `.setbotname` |
+| Nombre, dueño, prefijo, moneda | `config` |
+| La frase del menú y el pie de los mensajes | `config.theme.frase` / `config.theme.footer` |
+| Cualquier palabra o título del menú | `config.theme.labels` |
+| Los emojis (dueño, prefijo, comandos, ok, error…) | `config.theme.emojis` |
+| Cuántos comandos por página | `config.menu.porPagina` |
+| Categorías (nombre, emoji, orden, qué comandos entran) | `CATEGORIAS` |
+| Banners y enlaces de cada categoría | `banners` / `links` |
+| APIs y endpoints con fallback | `global.APIs` / `endpoints` |
+| Monedas, XP, cooldown, límite de sub-bots | `cooldown`, `xpPerMessage`, `dailyReward`, `maxSubbots` |
+| Prefijo, banner o nombre sin abrir archivos | `.setprefix`, `.setbanner`, `.setbotname` |
+
+```ts
+theme: {
+  frase: 'Dulce por fuera, fuerte por dentro.',
+  footer: '',                        // vacío = "MITSURI-MD · Multi-Device"
+  labels: { menu: 'MENÚ', dueno: 'Dueño', comandos: 'Comandos', total: 'Total' },
+  emojis: { dueno: '👑', prefijo: '🔣', comandos: '📜', ok: '✅', error: '❌' },
+},
+menu: {
+  porPagina: 10,
+  mostrarBanner: true,
+},
+```
+
+Cambiás `menu: 'CATEGORÍAS'` y el menú dice CATEGORÍAS. Cambiás `dueno: 'Creador'` y el encabezado, el banner de arranque y `.help` lo dicen también.
 
 Comandos nuevos: creás el archivo en la carpeta que corresponde y listo, el loader lo encuentra solo (`.reload` si el bot está corriendo).
 
@@ -167,7 +186,7 @@ Cada sub-bot es **un socket más dentro del mismo proceso**: comparte comandos, 
 
 | Escenario | Sub-bots |
 |---|---|
-| Uso ligero, un proceso | **20–40** (`MAX_SUBBOTS=40`) |
+| Uso ligero, un proceso | **20–40** (`maxSubbots: 40` en `config.ts`) |
 | Stickers, descargas e IA a full | **10–15** |
 | Varios procesos con PM2 | **100–150** |
 

@@ -17,12 +17,16 @@ import makeWASocket, {
   Browsers,
 } from '@whiskeysockets/baileys';
 import * as db from './db.js';
+import { config } from '../config.js';
 import { pedirCodigoVinculacion } from './pairing.js';
 import type { Message, Socket } from './types.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const logger = pino({ level: process.env.LOG_LEVEL || 'silent' });
-const MAX_SUBBOTS = Math.max(1, Number(process.env.MAX_SUBBOTS) || 40);
+/** Límite de sub-bots: `MAX_SUBBOTS` en .env o `config.maxSubbots`. */
+function maxSubbots(): number {
+  return Math.max(1, Number(process.env.MAX_SUBBOTS) || Number((config as any).maxSubbots) || 40);
+}
 const httpAgent = new https.Agent({ keepAlive: true, maxSockets: 100, keepAliveMsecs: 15000, scheduling: 'fifo' });
 
 interface SubEntry { sock: Socket; number: string; startedAt: number }
@@ -34,7 +38,7 @@ let waVersion: number[] | undefined;
 
 export function setSubMessageHandler(fn: SubHandler): void { messageHandler = fn; }
 export function setSubWaVersion(version: number[] | undefined): void { waVersion = version; }
-export function subLimit(): number { return MAX_SUBBOTS; }
+export function subLimit(): number { return maxSubbots(); }
 
 async function ensureVersion(): Promise<number[] | undefined> {
   if (waVersion) return waVersion;
@@ -137,8 +141,9 @@ async function boot(number: string, withCode: boolean): Promise<string | null> {
 /** Pide un código de vinculación para un número nuevo. */
 export async function createSub(number: string): Promise<string> {
   if (subs.has(number)) throw new Error(`El sub-bot +${number} ya está en marcha.`);
-  if (subs.size >= MAX_SUBBOTS) {
-    throw new Error(`Límite de ${MAX_SUBBOTS} sub-bots activos (${subs.size}/${MAX_SUBBOTS}). Sube MAX_SUBBOTS en .env o reparte en varios procesos.`);
+  if (subs.size >= maxSubbots()) {
+    const tope = maxSubbots();
+    throw new Error(`Límite de ${tope} sub-bots activos (${subs.size}/${tope}). Subí \`maxSubbots\` en config.ts o repartí en varios procesos.`);
   }
   try {
     const code = await boot(number, true);
@@ -154,8 +159,8 @@ export async function createSub(number: string): Promise<string> {
 export async function restoreSubs(): Promise<number> {
   const numbers = db.listSubs();
   for (const number of numbers) {
-    if (subs.size >= MAX_SUBBOTS) {
-      console.warn(`[SUBBOT] Límite ${MAX_SUBBOTS} alcanzado: +${number} queda sin iniciar.`);
+    if (subs.size >= maxSubbots()) {
+      console.warn(`[SUBBOT] Límite ${maxSubbots()} alcanzado: +${number} queda sin iniciar.`);
       continue;
     }
     if (fs.existsSync(path.join(authDir(number), 'creds.json'))) {

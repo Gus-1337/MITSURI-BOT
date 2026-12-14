@@ -23,7 +23,7 @@ import makeWASocket, {
   Browsers,
 } from '@whiskeysockets/baileys';
 
-import { config, bot } from './config.js';
+import { config, bot, theme } from './config.js';
 import { handleMessage, handleGroupParticipants, invalidateGroupCache } from './handler.js';
 import { adquirirLock, liberarLock } from './lib/instance.js';
 import { loadCommands, commandCount } from './lib/loader.js';
@@ -87,10 +87,14 @@ function limpiarSesion(): void {
 function banner(): void {
   console.log(`\n  🌸  ${bot.name} v${bot.version}`);
   console.log(`  ${'─'.repeat(40)}`);
-  console.log(`   👑 Dueño      : ${bot.owner.name}${bot.owner.number ? ` (+${bot.owner.number})` : ''}`);
-  console.log(`   🔣 Prefijo    : ${bot.prefixes.join(' ')}`);
-  console.log(`   🧩 Comandos   : ${commandCount()}`);
-  console.log(`   📲 Vinculación: ${bot.auth === 'code' ? `código de 8 dígitos (+${numeroVinculacion || bot.owner.number})` : 'QR en terminal'}`);
+  const em = (theme as any).emojis || {};
+  const et = (theme as any).labels || {};
+  const linea = (icono: string, etiqueta: string, valor: string): void =>
+    console.log(`   ${icono} ${String(etiqueta).padEnd(11)}: ${valor}`);
+  linea(em.dueno ?? '👑', et.dueno ?? 'Dueño', `${bot.owner.name}${bot.owner.number ? ` (+${bot.owner.number})` : ''}`);
+  linea(em.prefijo ?? '🔣', et.prefijo ?? 'Prefijo', bot.prefixes.join(' '));
+  linea(em.comandos ?? '🧩', et.comandos ?? 'Comandos', String(commandCount()));
+  linea('📲', 'Vinculación', bot.auth === 'code' ? `código de 8 dígitos (+${numeroVinculacion || bot.owner.number})` : 'QR en terminal');
   console.log(`  ${'─'.repeat(40)}\n`);
 }
 

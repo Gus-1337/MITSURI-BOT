@@ -15,7 +15,7 @@ const command: Command = {
       ...lines,
       '╰───────────────╯',
       `📊 RSS ${(mem.rss / 1048576).toFixed(0)} MB · Heap ${(mem.heapUsed / 1048576).toFixed(0)} MB`,
-      '_Límite configurable con_ `MAX_SUBBOTS` _en .env_',
+      '_Límite configurable con_ `maxSubbots` _en config.ts_',
     ].join('\n'));
   },
 };

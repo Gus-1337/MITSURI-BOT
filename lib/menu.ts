@@ -20,7 +20,12 @@ export interface MenuOptions { quoted?: Message | boolean; page?: number }
 
 /** Línea divisoria única de todo el menú. */
 export const SEP = '╌'.repeat(18);
-export const PER_PAGE = 10;
+/** Comandos por página, desde `config.menu.porPagina`. */
+export const porPagina = (): number => (Number(menu.perPage) > 0 ? Number(menu.perPage) : 10);
+
+/** Atajos a los textos de `config.theme`. */
+const E = (): any => (theme as any).emojis || {};
+const T = (): any => (theme as any).labels || {};
 
 const ordenados = (cmds: Command[]): Command[] =>
   [...cmds].sort((a, b) => a.name.localeCompare(b.name, 'es'));
@@ -56,13 +61,15 @@ export function resolveCategory(input: string): string | null {
 /** Encabezado: nombre, frase y los tres datos que importan. */
 export function header(): string {
   const prefijos = getPrefixes();
+  const e = E();
+  const t = T();
   return [
     theme.menuTitle,
     `_${theme.menuSubtitle}_`,
     SEP,
-    `👑 Dueño · *${bot.owner.name}*${bot.owner.number ? ` (+${bot.owner.number})` : ''}`,
-    `🔣 Prefijo · *${prefijos.join(' ') || '—'}*`,
-    `📜 Comandos · *${commandCount()}*`,
+    `${e.dueno} ${t.dueno} · *${bot.owner.name}*${bot.owner.number ? ` (+${bot.owner.number})` : ''}`,
+    `${e.prefijo} ${t.prefijo} · *${prefijos.join(' ') || '—'}*`,
+    `${e.comandos} ${t.comandos} · *${commandCount()}*`,
     SEP,
   ].join('\n');
 }
@@ -79,20 +86,22 @@ function filaComando(n: number, cmd: Command): string {
 }
 
 /** Menú principal en texto. */
-export function mainMenuText(page = 1, perPage = PER_PAGE): string {
+export function mainMenuText(page = 1, perPage = porPagina()): string {
+  const e = E();
+  const t = T();
   const cats = categoriasConComandos();
   const pages = Math.max(1, Math.ceil(cats.length / perPage));
   const p = Math.min(Math.max(1, page), pages);
   const slice = cats.slice((p - 1) * perPage, p * perPage);
 
   const cuerpo = slice.map(filaCategoria).join('\n');
-  const pie = [`_${cats.length} categorías · página ${p}/${pages}_`];
-  if (pages > 1) pie.push(`_Ver más:_ \`${bot.prefix}menu ${p < pages ? p + 1 : 1}\``);
-  pie.push(`_Entrá con_ \`${bot.prefix}menu <categoría>\``);
+  const pie = [`_${cats.length} ${t.categorias} · página ${p}/${pages}_`];
+  if (pages > 1) pie.push(`_${t.verMas}:_ \`${bot.prefix}menu ${p < pages ? p + 1 : 1}\``);
+  pie.push(`_${t.entrar}_ \`${bot.prefix}menu <categoría>\``);
 
   return [
     header(),
-    '📂 *MENÚ*',
+    `${e.menu} *${t.menu}*`,
     '',
     cuerpo,
     '',
@@ -161,23 +170,26 @@ export async function sendMainMenu(sock: Socket, jid: string, opts: MenuOptions 
 export async function sendCategoryMenu(sock: Socket, jid: string, categoryId: string, opts: MenuOptions = {}): Promise<any> {
   const cat = categories[categoryId];
   if (!cat) {
-    return sock.sendMessage(jid, { text: `❌ La categoría *${categoryId}* no existe.` }, { quoted: opts.quoted });
+    return sock.sendMessage(jid, { text: `${E().error} La categoría *${categoryId}* no existe.` }, { quoted: opts.quoted });
   }
 
+  const e = E();
+  const t = T();
+  const perPage = porPagina();
   const cmds = categoryCommands(cat);
-  const pages = Math.max(1, Math.ceil(cmds.length / PER_PAGE));
+  const pages = Math.max(1, Math.ceil(cmds.length / perPage));
   const page = Math.min(Math.max(1, opts.page ?? 1), pages);
-  const desde = (page - 1) * PER_PAGE;
-  const slice = cmds.slice(desde, desde + PER_PAGE);
+  const desde = (page - 1) * perPage;
+  const slice = cmds.slice(desde, desde + perPage);
 
   const bloques = slice.length
     ? slice.map((c, i) => filaComando(desde + i + 1, c)).join('\n\n')
     : '_Esta categoría no tiene comandos ahora._';
 
-  const pie = [`_${cmds.length} comandos · página ${page}/${pages}_`];
-  if (page < pages) pie.push(`_Siguiente:_ \`${bot.prefix}menu ${cat.id} ${page + 1}\``);
-  if (page > 1) pie.push(`_Anterior:_ \`${bot.prefix}menu ${cat.id} ${page - 1}\``);
-  pie.push(`_Detalle:_ \`${bot.prefix}help <comando>\``);
+  const pie = [`_${cmds.length} ${t.comandos} · página ${page}/${pages}_`];
+  if (page < pages) pie.push(`_${t.siguiente}:_ \`${bot.prefix}menu ${cat.id} ${page + 1}\``);
+  if (page > 1) pie.push(`_${t.anterior}:_ \`${bot.prefix}menu ${cat.id} ${page - 1}\``);
+  pie.push(`_${t.detalle}:_ \`${bot.prefix}help <comando>\``);
 
   const text = [
     `${cat.emoji} *${cat.name.toUpperCase()}*`,
@@ -212,11 +224,11 @@ export function allCommandsText(): string {
     theme.menuTitle,
     ...bloques,
     SEP,
-    `_Total: ${total} comandos_`,
+    `_${T().total}: ${total} ${T().comandos.toLowerCase()}_`,
   ].join('\n\n');
 }
 
 export default {
   sendMainMenu, sendCategoryMenu, mainMenuText, allCommandsText,
-  resolveCategory, enabledCategories, categoriasConComandos, categoryCommands, header, SEP,
+  resolveCategory, enabledCategories, categoriasConComandos, categoryCommands, header, SEP, porPagina,
 };

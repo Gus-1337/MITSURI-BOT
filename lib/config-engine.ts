@@ -94,14 +94,17 @@ export function mountConfig(state: ConfigState) {
 
   function buildMenu() {
     const c = cfg();
+    const m = c.menu || {};
+    const t = buildTheme();
     return {
       style: c.menuStyle,
+      perPage: Number(m.porPagina) > 0 ? Number(m.porPagina) : 10,
+      showBanner: m.mostrarBanner !== false,
       buttonsPerPage: 3,
-      showBanner: true,
-      listButtonLabel: '📂 Ver categorías',
-      backLabel: '⬅️ Menú principal',
-      nextLabel: '➡️ Siguiente',
-      prevLabel: '⬅️ Anterior',
+      listButtonLabel: `${t.emojis.menu} ${t.labels.botonLista}`,
+      backLabel: `⬅️ ${t.labels.volver}`,
+      nextLabel: `➡️ ${t.labels.siguiente}`,
+      prevLabel: `⬅️ ${t.labels.anterior}`,
     };
   }
 
@@ -122,13 +125,31 @@ export function mountConfig(state: ConfigState) {
 
   function buildTheme() {
     const c = cfg();
+    const t = c.theme || {};
+    const emojis = {
+      dueno: '👑', prefijo: '🔣', comandos: '📜', menu: '📂',
+      ok: '✅', error: '❌', espera: '⏳', comando: '✨', url: '🌐',
+      ...(t.emojis || {}),
+    };
+    const labels = {
+      menu: 'MENÚ', ayuda: 'AYUDA',
+      dueno: 'Dueño', prefijo: 'Prefijo', comandos: 'Comandos', categorias: 'categorías',
+      entrar: 'Entrá con', verMas: 'Ver más', detalle: 'Detalle',
+      siguiente: 'Siguiente', anterior: 'Anterior', volver: 'Menú principal',
+      botonLista: 'Ver categorías', enlace: 'Más info', opciones: 'Opciones',
+      categoria: 'Categoría', uso: 'Uso', ejemplo: 'Ejemplo', alias: 'Alias',
+      acceso: 'Acceso', espera: 'Espera', total: 'Total',
+      ...(t.labels || {}),
+    };
     return {
-      footer: `${c.botName} · Multi-Device 💖`,
+      footer: t.footer || `${c.botName} · Multi-Device 💖`,
       menuTitle: `🌸 *${c.botName}*`,
-      menuSubtitle: 'Dulce por fuera, fuerte por dentro.',
-      errorEmoji: '❌',
-      loadingEmoji: '⏳',
-      successEmoji: '✅',
+      menuSubtitle: t.frase || 'Dulce por fuera, fuerte por dentro.',
+      emojis,
+      labels,
+      errorEmoji: emojis.error,
+      loadingEmoji: emojis.espera,
+      successEmoji: emojis.ok,
       lines: '╭───────────────╮\n│ {text}\n╰───────────────╯',
     };
   }

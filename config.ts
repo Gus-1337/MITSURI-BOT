@@ -85,6 +85,53 @@ export const config = {
     ia:       'https://api.stellarwa.xyz/home#endpoints',
   },
 
+  /* ══════════════════════════════════════════════════════════════
+     TEXTOS Y APARIENCIA · todo lo que ve la gente en WhatsApp
+     ══════════════════════════════════════════════════════════════ */
+  theme: {
+    frase: 'Dulce por fuera, fuerte por dentro.',
+    footer: '',                       // vacío = "<nombre> · Multi-Device"
+
+    emojis: {
+      dueno: '👑', prefijo: '🔣', comandos: '📜', menu: '📂',
+      ok: '✅', error: '❌', espera: '⏳', comando: '✨', url: '🌐',
+    },
+
+    labels: {
+      menu: 'MENÚ',
+      ayuda: 'AYUDA',
+      dueno: 'Dueño',
+      prefijo: 'Prefijo',
+      comandos: 'Comandos',
+      categorias: 'categorías',
+      entrar: 'Entrá con',
+      verMas: 'Ver más',
+      detalle: 'Detalle',
+      siguiente: 'Siguiente',
+      anterior: 'Anterior',
+      volver: 'Menú principal',
+      botonLista: 'Ver categorías',
+      enlace: 'Más info',
+      opciones: 'Opciones',
+      categoria: 'Categoría',
+      uso: 'Uso',
+      ejemplo: 'Ejemplo',
+      alias: 'Alias',
+      acceso: 'Acceso',
+      espera: 'Espera',
+      total: 'Total',
+    },
+  },
+
+  /* ══════════════════════════════════════════════════════════════
+     MENÚ · cómo se muestran las categorías y los comandos
+     ══════════════════════════════════════════════════════════════ */
+  menu: {
+    porPagina: 10,        // comandos por página dentro de una categoría
+    mostrarBanner: true,  // imagen de la categoría en modo lista/botones
+  },
+
+  maxSubbots: 40,
   mode: (process.env.BOT_MODE || 'public') as 'public' | 'private' | 'groups',
   auth: (process.env.AUTH_METHOD || 'qr') as 'qr' | 'code',
   pairingCode: process.env.PAIRING_CODE || '',
