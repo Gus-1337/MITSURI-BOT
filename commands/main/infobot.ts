@@ -15,6 +15,7 @@ const command: Command = {
       `🌸 *${bot.name} · INFO*`,
       `│ 🏷️ Versión: ${bot.version}`,
       `│ 👑 Dueño: ${bot.owner.name}${bot.owner.number ? ` (+${bot.owner.number})` : ''}`,
+      ...(ctx.isOwner ? [`│ 🆔 Tu ID: \`${ctx.senderNumber}\``] : []),
       `│ 🌎 Modo: ${bot.mode} · Zona: ${bot.timezone}`,
       `│ ⏱️ Activo: ${formatUptime(process.uptime() * 1000)}`,
       `│ 🧩 Comandos: ${commandCount()} en ${Object.keys(categories).length} categorías`,

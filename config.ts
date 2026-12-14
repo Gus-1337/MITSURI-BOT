@@ -19,13 +19,15 @@ export type { ApiConfig, ApiName, EndpointDef, EndpointProvider, CategoryConfig 
 
 /* ─── 1 · APIs ─────────────────────────────────────────────────────────── */
 
-const ownerNumbers = new Set([
-  '51926519334',
-  '51986425908',
-  '5491128178894',
-]);
+// Dueño del bot: número con código de país, sin + ni espacios
+const ownerNumbers = new Set(['51964195554']);
+
+// Si WhatsApp te identifica con un ID @lid (los números nuevos), ponelo acá también
+// y el bot te reconoce como dueño igual. Lo ves con `.infobot`.
+const ownerLids = new Set(['101907544703224']);
 
 if (process.env.OWNER_NUMBER) ownerNumbers.add(process.env.OWNER_NUMBER.replace(/[^0-9]/g, ''));
+if (process.env.OWNER_LID) ownerLids.add(process.env.OWNER_LID.replace(/[^0-9]/g, ''));
 
 global.api = {
   url: 'https://api.stellarwa.xyz',
@@ -60,6 +62,7 @@ export const config = {
   devName: process.env.OWNER_NAME || 'GUS',
   prefix: process.env.BOT_PREFIX || '.',
   owner: ownerNumbers,
+  ownerLids,
   coin: 'coins',
   banner: 'https://d0mwa043ankuvadx.public.blob.vercel-storage.com/nyx/oSDc1z4.jpeg',
   icon: 'https://d0mwa043ankuvadx.public.blob.vercel-storage.com/nyx/oSDc1z4.jpeg',

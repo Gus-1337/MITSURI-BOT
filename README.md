@@ -92,6 +92,7 @@ Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **
 | Querés cambiar | Dónde |
 |---|---|
 | Nombre, dueño, prefijo, moneda | `config` |
+| Dueño cuando WhatsApp te da un ID `@lid` | `config.owner` (número) y `config.ownerLids` |
 | La frase del menú y el pie de los mensajes | `config.theme.frase` / `config.theme.footer` |
 | El saludo, la bienvenida y el adorno del menú | `config.theme.saludo` / `bienvenida` / `divisor` |
 | Los títulos «BOT INFO» y «EXPLORA EL MENÚ» | `config.theme.infoTitulo` / `explorar` / `explorarTexto` |
@@ -188,6 +189,8 @@ export const CATEGORIAS = {
 ```
 
 Al guardar el archivo se recarga solo (`fs.watch`), sin reiniciar. `.setprefix`, `.setbanner`, `.setlink` y `.setbotname` persisten en `database/`.
+
+**Dueño y LID:** las cuentas nuevas de WhatsApp usan `@lid` en vez del número. El bot toma siempre el número real (`participantAlt` / `participantPn`) y, si no viene, compara contra `ownerLids`. Si un comando de dueño te dice «solo para el dueño», el bot te muestra tu ID para que lo pegues en el config.
 
 </details>
 

@@ -155,7 +155,12 @@ export async function handleMessage(sock: Socket, msg: Message, opts: HandleOpti
     // Permisos.
     const deny = async (message: string) => { await reply(r, message); };
     switch (command.access) {
-      case 'owner': if (!isOwner) { await deny('🔒 Este comando es solo para el dueño del bot.'); return; } break;
+      case 'owner':
+        if (!isOwner) {
+          await deny(`🔒 Este comando es solo para el dueño del bot.\n\n_Tu ID:_ \`${senderNumber}\`\n_Agregalo en_ \`config.ts\` → \`owner\``);
+          return;
+        }
+        break;
       case 'admin': if (!isGroup || (!isAdmin && !isOwner)) { await deny('👑 Necesitas ser administrador del grupo.'); return; } break;
       case 'group': if (!isGroup) { await deny('👥 Este comando solo funciona en grupos.'); return; } break;
       case 'private': if (isGroup) { await deny('💬 Este comando solo funciona en privado.'); return; } break;

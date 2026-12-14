@@ -54,6 +54,7 @@ export function mountConfig(state: ConfigState) {
         name: c.devName,
         extraJids: [...c.owner].map((n: string) => `${n}@s.whatsapp.net`),
         numbers: new Set(c.owner),
+        lids: new Set(c.ownerLids ?? []),
       },
       mode: c.mode ?? (process.env.BOT_MODE || 'public'),
       auth: c.auth ?? (process.env.AUTH_METHOD || 'qr'),

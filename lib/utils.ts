@@ -59,10 +59,21 @@ export function extractButtonId(msg: any): string | null {
 }
 
 /** JID real del que envió el mensaje (en grupos usa `participant`). */
+/**
+ * JID de quien escribe, prefiriendo SIEMPRE el número de teléfono.
+ * Con las cuentas nuevas WhatsApp manda `@lid` (un ID interno) y el número
+ * viaja al lado (`participantPn` / `participantAlt`): si nos quedamos con el
+ * LID, el dueño no se reconoce y las menciones salen mal.
+ */
 export function getSenderJid(msg: any): string {
   const key = msg?.key ?? {};
-  const raw = (msg?.participant || key.participantPn || key.senderPn || key.participant || key.remoteJid || '') as string;
-  return normalizeJid(raw);
+  const candidatos = [
+    key.participantPn, key.senderPn, key.participantAlt, key.remoteJidAlt,
+    msg?.participantPn, msg?.participantAlt,
+    msg?.participant, key.participant, key.remoteJid,
+  ].filter((j: any) => typeof j === 'string' && j) as string[];
+  const telefono = candidatos.find((j) => j.endsWith('@s.whatsapp.net'));
+  return normalizeJid(telefono || candidatos[0] || '');
 }
 
 export function normalizeJid(jid: string): string {
@@ -80,9 +91,11 @@ export function isGroupJid(jid: string): boolean { return (jid || '').endsWith('
 
 export function isOwner(msg: any, senderJid: string): boolean {
   const number = jidToNumber(senderJid);
+  const owner = bot.owner as any;
   // config.owner es un Set de números (varios dueños)
-  const numbers: Set<string> | undefined = (bot.owner as any).numbers;
-  if (numbers?.has(number)) return true;
+  if (owner.numbers?.has(number)) return true;
+  // Cuentas con LID: se aceptan también los IDs de `ownerLids`
+  if (owner.lids?.has(number)) return true;
   if (bot.owner.number && number === bot.owner.number) return true;
   return ((bot.owner.extraJids ?? []) as string[]).some((j: string) => jidToNumber(j) === number);
 }
