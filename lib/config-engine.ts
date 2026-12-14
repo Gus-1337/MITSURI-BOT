@@ -8,11 +8,11 @@ export interface ConfigState {
 }
 
 const KEY_PARAMS: Record<string, string> = {
-  stellar: 'apikey', anabot: 'apikey', melody: 'apikey', evogb: 'apikey', yosoyyo: 'apikey',
+  stellar: 'apikey',
 };
 const API_LABELS: Record<string, string> = {
-  melody: 'Melodia Auris', anabot: 'AnaBot', delirius: 'Delirius', stellar: 'Stellar Labs',
-  siputzx: 'SiputzX', evogb: 'EvoGB', yosoyyo: 'Yo Soy Yo', starlights: 'Starlights', popcat: 'PopCat',
+  stellar: 'Stellar Labs',
+  siputzx: 'SiputzX',
 };
 
 export function mountConfig(state: ConfigState) {

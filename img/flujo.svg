@@ -30,7 +30,7 @@
       <text x="566" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#0d0d10">3</text>
       <text x="592" y="70" font-size="16" font-weight="600" fill="#fafafa">Usar</text>
       <text x="553" y="98" font-size="12.5" fill="#a1a1aa">.menu en cualquier chat</text>
-      <text x="553" y="118" font-size="12.5" fill="#a1a1aa">85 comandos en 14 carpetas</text>
+      <text x="553" y="118" font-size="12.5" fill="#a1a1aa">65 comandos en 13 carpetas</text>
     </g>
     <path d="M232 85 H272" stroke="#a78bfa" stroke-width="2.5" fill="none"/>
     <path d="M272 85 l-8 -5 v10 z" fill="#c084fc"/>

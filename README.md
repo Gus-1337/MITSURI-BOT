@@ -2,10 +2,11 @@
 
 <img src="img/mitsuri-titulo.svg" alt="MITSURI-MD" width="100%">
 
-**WhatsApp Multi-Device · 85 comandos · menú por categorías · config plano**
+**WhatsApp Multi-Device · 65 comandos · menú por categorías · config plano**
 
 <a href="#-arrancar"><img src="https://img.shields.io/badge/Node-20%2B-34d399?style=for-the-badge&labelColor=0d0d10" alt="Node 20+"></a>
 <a href="#-menú"><img src="https://img.shields.io/badge/menú-texto%20limpio-f472b6?style=for-the-badge&labelColor=0d0d10" alt="Menú"></a>
+<a href="#-apis"><img src="https://img.shields.io/badge/APIs-2%20vivas-34d399?style=for-the-badge&labelColor=0d0d10" alt="APIs"></a>
 <a href="#-licencia"><img src="https://img.shields.io/badge/licencia-MIT-fbbf24?style=for-the-badge&labelColor=0d0d10" alt="MIT"></a>
 
 </div>
@@ -60,6 +61,12 @@ PAIRING_CODE=24682468                                    # código fijo tuyo
 
 `formato:` cajas parejas con separadores, nada de marcos que se desalinean en el celular.
 
+## 🔌 APIs
+
+Dos, las que responden hoy: **Stellar Labs** (IA, descargas, stickers y herramientas) y **SiputzX** (búsqueda de YouTube). Cada comando pide un nombre lógico (`download.tiktok`) y el bot prueba las rutas en orden: si una falla, sigue la siguiente.
+
+`lib/endpoints.ts` es una lista de una línea por comando. Agregar una API nueva = su URL en `global.APIs` + una ruta ahí.
+
 ## 🩹 Problemas frecuentes
 
 | Síntoma | Arreglo |
@@ -76,7 +83,7 @@ PAIRING_CODE=24682468                                    # código fijo tuyo
 bash update.sh      # git pull + npm install + sesión limpia + arrancar
 ```
 
-Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **sin reiniciar**, respalda tus commits locales, recarga los 85 comandos en caliente y sólo pide reinicio si se tocó el motor (`lib/`, `bot.ts`, `handler.ts`).
+Desde WhatsApp, el dueño tiene `.fix`, `.pull` o `.update`: trae los cambios **sin reiniciar**, respalda tus commits locales, recarga los 65 comandos en caliente y sólo pide reinicio si se tocó el motor (`lib/`, `bot.ts`, `handler.ts`).
 
 ## ✏️ Editar el bot
 
@@ -129,7 +136,7 @@ Comandos nuevos: creás el archivo en la carpeta que corresponde y listo, el loa
 
 ```text
 MITSURI-BOT/
-├── commands/     85 comandos · admin anime download economy fun ia
+├── commands/     65 comandos · admin anime download economy fun ia
 │                 logomaker main nsfw owner perfil stickers subbot tools
 ├── lib/          loader · menu · api · buttons · cmd · config-engine
 │                 pairing · subbot · respond · db · sharp · quiet

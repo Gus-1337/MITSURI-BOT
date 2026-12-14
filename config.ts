@@ -33,15 +33,8 @@ global.api = {
 };
 
 global.APIs = {
-  melody:     { url: 'https://api.melodiaauris.qzz.io', key: 'OguriCap-Bot' },
-  anabot:     { url: 'https://anabot.my.id', key: 'freeApikey' },
-  delirius:   { url: 'https://api.delirius.online', key: null },
-  stellar:    { url: 'https://api.stellarwa.xyz', key: process.env.STELLAR_API_KEY || 'proyectsV2' },
-  siputzx:    { url: 'https://api.siputzx.my.id', key: null },
-  evogb:      { url: 'https://api.evogb.org', key: process.env.EVOGB_KEY || 'putostodos' },
-  yosoyyo:    { url: 'https://api-yosoyyo-api-ofc.onrender.com', key: process.env.YOSOYYO_KEY || null },
-  starlights: { url: 'https://apis-starlights-team.koyeb.app/starlight', key: null },
-  popcat:     { url: 'https://api.popcat.xyz/v2', key: null },
+  stellar: { url: 'https://api.stellarwa.xyz', key: process.env.STELLAR_API_KEY || 'proyectsV2' },
+  siputzx: { url: 'https://api.siputzx.my.id', key: null },
 };
 
 declare global {
@@ -131,13 +124,13 @@ export const CATEGORIAS: Record<string, { e: string; n: string; d: string; f: st
   profile:   { e: '👤', n: 'Perfil',       d: 'Registro, nivel y perfil',        f: 'perfil',    o: 4 },
   ia:        { e: '🤖', n: 'Inteligencia', d: 'ChatGPT, Gemini y más IA',        f: 'ia',        o: 5 },
   anime:     { e: '🎏', n: 'Anime',        d: 'Waifus, nekos e interacciones',    f: 'anime',     o: 6 },
-  gacha:     { e: '🎴', n: 'Gacha',        d: 'Personajes aleatorios',            f: 'anime',     o: 7,  only: ['waifu', 'neko', 'foxgirl'] },
+  gacha:     { e: '🎴', n: 'Gacha',        d: 'Personajes aleatorios',            f: 'anime',     o: 7,  only: ['waifu'] },
   stickers:  { e: '🖼️', n: 'Stickers',     d: 'Convierte imágenes y crea citas',  f: 'stickers',  o: 8 },
   fun:       { e: '🎮', n: 'Diversión',    d: 'Juegos, retos y generadores',      f: 'fun',       o: 9 },
   game:      { e: '🎲', n: 'Juegos',       d: 'Dados, monedas y apuestas',        f: 'fun',       o: 10, only: ['dado', 'moneda'] },
   economy:   { e: '💰', n: 'Economía',     d: 'Monedas, daily, work y ranking',   f: 'economy',   o: 11 },
   tools:     { e: '🛠️', n: 'Herramientas', d: 'Traductor, capturas, QR, clima',   f: 'tools',     o: 12 },
-  utils:     { e: '🧰', n: 'Utilidades',   d: 'Búsquedas y utilidades',           f: 'tools',     o: 13, only: ['traducir', 'ssweb', 'acortar', 'github', 'clima', 'npm', 'wiki', 'playstore', 'ytsearch', 'spotifysearch', 'letra', 'pinterest'] },
+  utils:     { e: '🧰', n: 'Utilidades',   d: 'Búsquedas y utilidades',           f: 'tools',     o: 13, only: ['traducir', 'ssweb', 'acortar', 'github', 'ytsearch', 'spotifysearch', 'letra', 'pinterest'] },
   logo:      { e: '✒️', n: 'Logomaker',    d: 'Crea logos y efectos de texto',    f: 'logomaker', o: 14 },
   admin:     { e: '👑', n: 'Grupos',       d: 'Administración de grupos',         f: 'admin',     o: 15 },
   owner:     { e: '⚙️', n: 'Dueño',        d: 'Solo para los dueños del bot',     f: 'owner',     o: 16 },
