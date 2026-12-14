@@ -1,4 +1,5 @@
 import { extractUrl } from '../../lib/utils.js';
+import { descargarAudio, ytdlpDisponible, AYUDA_YTDLP } from '../../lib/ytdl.js';
 import type { Command } from '../../lib/types.js';
 
 const command: Command = {
@@ -7,20 +8,34 @@ const command: Command = {
   example: '.play https://youtu.be/...', cooldown: 10,
   async execute(ctx) {
     const raw = (ctx.text || ctx.quotedText || '').trim();
-    if (!raw) return ctx.reply(`❌ Pásame un enlace o el nombre de la canción.\n_Ejemplo: \`${ctx.prefix}play Mitsuri AMV\`_`);
+    if (!raw) return ctx.reply(`❌ Pásame un enlace o el nombre de la canción.\n_Ejemplo:_ \`${ctx.prefix}play Mitsuri AMV\``);
+
+    // 1) Directo con yt-dlp (rápido y sin depender de APIs).
+    if (await ytdlpDisponible()) {
+      try {
+        await ctx.react('⏳');
+        const d = await descargarAudio(raw);
+        await ctx.reply(`🎵 *${d.titulo}*\n│ ${(d.tamaño / 1048576).toFixed(1)} MB · ${d.ext.toUpperCase()}`);
+        await ctx.react('✅');
+        return ctx.send({ audio: d.buffer, mimetype: d.mimetype, ptt: false });
+      } catch (error) {
+        console.warn('[PLAY] yt-dlp falló, pruebo la API:', (error as Error).message);
+      }
+    }
+
+    // 2) La API de siempre (por si yt-dlp no está o falla con ese video).
     const url = extractUrl(raw);
     if (url) {
       const result = await ctx.api('download.ytmp3', { url });
       return ctx.sendApiResult(result, { as: 'audio', caption: '🎵 *MITSURI-MD* · Audio' });
     }
     const search = await ctx.api('search.youtube', { text: raw });
-    const rows: any[] = Array.isArray(search.json?.data) ? search.json.data
+    const filas: any[] = Array.isArray(search.json?.data) ? search.json.data
       : Array.isArray(search.json?.result) ? search.json.result : [];
-    const first = rows.find(r => r?.url || r?.link);
-    if (!first) return ctx.reply(`🔎 No encontré resultados para *${raw}*.`);
-    await ctx.reply(`🔎 *${String(first.title ?? raw).slice(0, 80)}*\n⏳ Descargando audio…`);
-    const result = await ctx.api('download.ytmp3', { url: first.url ?? first.link });
-    return ctx.sendApiResult(result, { as: 'audio', caption: `🎵 ${String(first.title ?? raw).slice(0, 80)}` });
+    const primera = filas.find((r) => r?.url || r?.link);
+    if (!primera) return ctx.reply(`🔎 No encontré *${raw}*.\n\n${AYUDA_YTDLP}`);
+    const result = await ctx.api('download.ytmp3', { url: primera.url ?? primera.link });
+    return ctx.sendApiResult(result, { as: 'audio', caption: `🎵 ${String(primera.title ?? raw).slice(0, 80)}` });
   },
 };
 export default command;

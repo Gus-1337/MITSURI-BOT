@@ -27,6 +27,8 @@ if [ "$ES_TERMUX" -eq 1 ]; then
     warn "nodejs-lts no disponible, probando nodejs"
     pkg install -y nodejs git
   fi
+  say "2/6 · Instalando yt-dlp y ffmpeg (descargas de YouTube)"
+  pkg install -y yt-dlp ffmpeg || warn "yt-dlp/ffmpeg no instalados: .play y .ytmp4 usaran la API"
   if command -v termux-setup-storage >/dev/null 2>&1; then
     termux-setup-storage || warn "Permiso de almacenamiento omitido"
   fi
@@ -83,7 +85,7 @@ fi
 say "✅ Instalación terminada"
 printf '  Para que no se caiga: termux-wake-lock, desactiva la optimización de batería y usa tmux.\n'
 printf '  Para actualizar mas adelante: bash update.sh\n'
-printf '  Opcional (stickers de video): pkg install -y ffmpeg\n\n'
+printf '  Descargas de YouTube: yt-dlp + ffmpeg (ya instalados por este script)\n\n'
 printf '  Al iniciar, el bot preguntará 1 (QR) o 2 (código de 8 dígitos).\n'
 printf '  En el mismo celular conviene la opción 2. Si escribes 1 o 2 aquí, vas directo a ese método.\n\n'
 

@@ -18,7 +18,14 @@ git clone https://github.com/Gus-1337/MITSURI-BOT.git
 cd MITSURI-BOT && npm install && npm start
 ```
 
-Requiere **Node 20 o más**. En Android usá Termux de **F-Droid o GitHub** (el de Play Store está muerto). Atajo para Termux: `bash install-termux.sh` — instala Node, git y ffmpeg, y arranca.
+Requiere **Node 20 o más**. En Android usá Termux de **F-Droid o GitHub** (el de Play Store está muerto). Atajo para Termux: `bash install-termux.sh` — instala Node, git, **yt-dlp y ffmpeg**, y arranca.
+
+**Descargas de YouTube:** `.play` y `.ytmp4` usan **yt-dlp** en tu propia máquina, sin depender de ninguna API.
+
+```bash
+pkg install -y yt-dlp ffmpeg      # Termux (lo hace install-termux.sh)
+pip install -U yt-dlp             # PC  (+ ffmpeg de tu sistema)
+```
 
 <div align="center">
 
