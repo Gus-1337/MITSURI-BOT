@@ -1,4 +1,4 @@
-import { sendMainMenu, sendCategoryMenu, resolveCategory, enabledCategories } from '../../lib/menu.js';
+import { sendMainMenu, sendCategoryMenu, resolveCategory, categoriasConComandos } from '../../lib/menu.js';
 import type { Command } from '../../lib/types.js';
 
 const command: Command = {
@@ -11,8 +11,8 @@ const command: Command = {
     if (/^\d+$/.test(first)) return sendMainMenu(ctx.sock, ctx.jid, { page: Number(first), quoted: ctx.msg });
     const cat = resolveCategory(first);
     if (!cat) {
-      const list = enabledCategories().map(c => `${c.emoji} ${c.id}`).join(' · ');
-      return ctx.reply(`❌ Categoría *${first}* no encontrada.\n\n📂 Disponibles:\n${list}`);
+      const list = categoriasConComandos().map(c => `${c.emoji} ${c.id}`).join(' · ');
+      return ctx.reply(`❌ No existe la categoría *${first}*.\n\n📂 Estas sí: ${list}`);
     }
     const page = second && /^\d+$/.test(second) ? Number(second) : 1;
     return sendCategoryMenu(ctx.sock, ctx.jid, cat, { page, quoted: ctx.msg });
