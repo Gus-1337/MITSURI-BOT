@@ -32,9 +32,9 @@
       <text x="553" y="98" font-size="12.5" fill="#a1a1aa">.menu en cualquier chat</text>
       <text x="553" y="118" font-size="12.5" fill="#a1a1aa">85 comandos en 14 carpetas</text>
     </g>
-    <path d="M232 85 H272" stroke="url(#linea)" stroke-width="2.5" fill="none"/>
+    <path d="M232 85 H272" stroke="#a78bfa" stroke-width="2.5" fill="none"/>
     <path d="M272 85 l-8 -5 v10 z" fill="#c084fc"/>
-    <path d="M486 85 H526" stroke="url(#linea)" stroke-width="2.5" fill="none"/>
+    <path d="M486 85 H526" stroke="#a78bfa" stroke-width="2.5" fill="none"/>
     <path d="M526 85 l-8 -5 v10 z" fill="#34d399"/>
   </g>
 </svg>
